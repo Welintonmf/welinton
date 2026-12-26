@@ -67,6 +67,34 @@ const tiktok=user=>async()=>{
   return {n,aprox:false};
 };
 const IG_IDS={welintonpro:"17841472586992526",welintonofc:"17841440569227986"};
+// Visualizações do Instagram: soma das publicações, últimos 30 dias e meses completos
+async function igStats(root,host,token,key){
+  const get=(url,q)=>json(url+"?"+new URLSearchParams({...q,access_token:token}));
+  const m=((data._metricas??={})[key]??={});m.meses??={};
+  const views=async(since,until)=>{let n=0;for(let a=since;a<until;a+=30*86400){
+    const j=await get(root+"/insights",{metric:"views",period:"day",metric_type:"total_value",since:a,until:Math.min(a+30*86400,until)});
+    const v=j.data?.[0]?.total_value?.value;if(v==null) throw new Error("sem dados");n+=v}return n};
+  const aviso=(o,x)=>console.log("::warning::"+key+" ("+o+"): "+x.message.split(token).join("***"));
+  const now=Math.floor(Date.now()/1000),d=new Date();
+  try{m.d30=await views(now-30*86400,now);m.at=new Date().toISOString()}catch(x){delete m.d30;aviso("30 dias",x)}
+  for(let i=1;i<=11;i++){
+    const ini=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-i,1),fim=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-i+1,1),mes=new Date(ini).toISOString().slice(0,7);
+    if(mes in m.meses) continue;
+    try{m.meses[mes]=await views(ini/1000,fim/1000)}catch(x){aviso(mes,x);break}
+  }
+  const hoje=d.toISOString().slice(0,10);
+  if(m.totalDia===hoje) return;
+  try{
+    let ids=[],after="";
+    do{const p=await get(root+"/media",{fields:"id",limit:100,...(after&&{after})});ids.push(...p.data.map(x=>x.id));after=p.paging?.next?p.paging.cursors.after:""}while(after&&ids.length<300);
+    let soma=0,n=0;
+    for(let i=0;i<ids.length;i+=10) await Promise.all(ids.slice(i,i+10).map(async id=>{
+      try{const r=(await get(host+id+"/insights",{metric:"views"})).data?.[0];const v=r?.total_value?.value??r?.values?.[0]?.value;if(v!=null){soma+=v;n++}}catch{}
+    }));
+    if(n){m.total=soma;m.n=n;m.totalDia=hoje}
+    console.log(key+": "+n+" de "+ids.length+" publicações com visualizações");
+  }catch(x){aviso("publicações",x)}
+}
 const instagramApi=(user,token)=>async()=>{
   // O formato do token depende da tela da Meta: tenta os dois endereços oficiais
   const q="?fields=username,followers_count&access_token="+encodeURIComponent(token),falhas=[];
@@ -76,6 +104,7 @@ const instagramApi=(user,token)=>async()=>{
       if(j.username?.toLowerCase()!==user) throw new Error("o token é de outra conta");
       if(!Number.isInteger(j.followers_count)) throw new Error("followers_count ausente");
       console.log(user+": lido por "+nome);
+      await igStats(url.replace(/\/$/,""),"https://"+nome+"/",token,user==="welintonpro"?"Instagram Welinton":"Instagram Welinton Live");
       return {n:j.followers_count,aprox:false};
     }catch(x){falhas.push(nome+": "+x.message.split(token).join("***"))}
   }
