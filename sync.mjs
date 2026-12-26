@@ -8,10 +8,31 @@ async function json(url,opt){
   return j;
 }
 const instagram=token=>async()=>(await json("https://graph.instagram.com/me?fields=username,followers_count&access_token="+encodeURIComponent(token))).followers_count;
+async function youtube(){
+  const api=(path,q)=>json("https://www.googleapis.com/youtube/v3/"+path+"?"+new URLSearchParams({...q,key:e.YOUTUBE_API_KEY}));
+  const c=(await api("channels",{part:"statistics,contentDetails",forHandle:"WelintonLive"})).items[0];
+  let ids=[],pageToken="";
+  do{const p=await api("playlistItems",{part:"contentDetails",playlistId:c.contentDetails.relatedPlaylists.uploads,maxResults:50,pageToken});
+    ids.push(...p.items.map(i=>i.contentDetails.videoId));pageToken=p.nextPageToken??""}while(pageToken&&ids.length<500);
+  const cur=JSON.parse(await readFile("curadoria.json","utf8").catch(x=>{if(x.code==="ENOENT")return"{}";throw x}));
+  const list=[];
+  for(let i=0;i<ids.length;i+=50){
+    const v=await api("videos",{part:"snippet,statistics,contentDetails,liveStreamingDetails,status",id:ids.slice(i,i+50).join(",")});
+    for(const x of v.items){
+      if(x.status.privacyStatus!=="public"||x.snippet.liveBroadcastContent==="upcoming"||cur.ocultar?.includes(x.id))continue;
+      const [,d=0,h=0,m=0,s=0]=x.contentDetails.duration.match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/)??[];
+      const sec=d*86400+h*3600+m*60+ +s;
+      const tab=cur.tipo?.[x.id]??(x.liveStreamingDetails?"live":sec<=180?"short":"video");
+      list.push({id:x.id,tab,title:x.snippet.title,date:x.snippet.publishedAt,views:Number(x.statistics.viewCount??0),pinned:!!cur.fixar?.includes(x.id),
+        url:"https://www.youtube.com/watch?v="+x.id,thumb:(x.snippet.thumbnails.maxres??x.snippet.thumbnails.high).url});
+    }
+  }
+  data._conteudo=list;
+  data._yt={views:Number(c.statistics.viewCount),at:new Date().toISOString()};
+  return Number(c.statistics.subscriberCount);
+}
 const sources=[
- ["YouTube",e.YOUTUBE_API_KEY,async()=>{
-   const j=await json("https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=WelintonLive&key="+e.YOUTUBE_API_KEY);
-   return Number(j.items[0].statistics.subscriberCount)}],
+ ["YouTube",e.YOUTUBE_API_KEY,youtube],
  ["Instagram Welinton",e.IG_PRO_TOKEN,instagram(e.IG_PRO_TOKEN)],
  ["Instagram Welinton Live",e.IG_LIVE_TOKEN,instagram(e.IG_LIVE_TOKEN)],
  ["TikTok",e.TT_REFRESH_TOKEN,async()=>{
@@ -30,5 +51,7 @@ for(const [name,secret,get] of sources){
     console.log(name+": "+n);
   }catch(err){failed=true;console.log("::error::"+name+": "+err.message+" (último valor mantido)")}
 }
+const hoje=new Date().toISOString().slice(0,10),snap={dia:hoje,youtube:data.YouTube?.followers,views:data._yt?.views};
+data._historico=[...(data._historico??[]).filter(x=>x.dia!==hoje),snap];
 await writeFile(file,JSON.stringify(data,null,2));
 if(failed) process.exitCode=1;
