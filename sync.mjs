@@ -66,11 +66,20 @@ const tiktok=user=>async()=>{
   if(!Number.isInteger(n)) throw new Error("followerCount ausente");
   return {n,aprox:false};
 };
+const IG_IDS={welintonpro:"17841472586992526",welintonofc:"17841440569227986"};
 const instagramApi=(user,token)=>async()=>{
-  const j=await json("https://graph.instagram.com/me?fields=username,followers_count&access_token="+encodeURIComponent(token));
-  if(j.username?.toLowerCase()!==user) throw new Error("o token é de outra conta: @"+j.username);
-  if(!Number.isInteger(j.followers_count)) throw new Error("followers_count ausente");
-  return {n:j.followers_count,aprox:false};
+  // O formato do token depende da tela da Meta: tenta os dois endereços oficiais
+  const q="?fields=username,followers_count&access_token="+encodeURIComponent(token),falhas=[];
+  for(const [nome,url] of [["graph.instagram.com","https://graph.instagram.com/me"],["graph.facebook.com","https://graph.facebook.com/"+IG_IDS[user]]]){
+    try{
+      const j=await json(url+q);
+      if(j.username?.toLowerCase()!==user) throw new Error("o token é de outra conta");
+      if(!Number.isInteger(j.followers_count)) throw new Error("followers_count ausente");
+      console.log(user+": lido por "+nome);
+      return {n:j.followers_count,aprox:false};
+    }catch(x){falhas.push(nome+": "+x.message.split(token).join("***"))}
+  }
+  throw new Error(falhas.join(" | "));
 };
 const sources=[
  ["YouTube",e.YOUTUBE_API_KEY,youtube],
