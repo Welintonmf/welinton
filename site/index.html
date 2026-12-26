@@ -154,7 +154,7 @@ function stats(name){const t={...T[lang],...Y[lang]},h=(C.hist||[]).filter(x=>x.
  let m=C.met?.[name]||{},meses=Object.values(m.meses||{}).filter(v=>v>0),total=m.total,d30=m.d30,n=m.n?t.posts.replace("{n}",m.n):"";
  if(name==="YouTube"){total=C.yt?.views;n="";const fim={};h.forEach(x=>fim[x.dia.slice(0,7)]=x.views);const k=Object.keys(fim).sort(),mesAtual=new Date().toISOString().slice(0,7);
   meses=k.slice(1).map((q,i)=>q<mesAtual?fim[q]-fim[k[i]]:0).filter(v=>v>0);
-  const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),base=h.filter(x=>x.dia<=lim).at(-1);d30=base?h.at(-1).views-base.views:null}
+  const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),base=h.filter(x=>x.dia<=lim).at(-1);d30=base?h.at(-1).views-base.views:null;if(m.meses){meses=Object.values(m.meses).filter(v=>v>0);d30=m.d30}}
  const inf=v=>v!=null?t.inf:"",base=meses.length?t.base.replace("{n}",meses.length):"";
  return [[man.total??total,inf(man.total)||n],[man.max??(meses.length?Math.max(...meses):null),inf(man.max)||base],[man.media??(meses.length?Math.round(meses.reduce((a,b)=>a+b,0)/meses.length):null),inf(man.media)||base],[man.d30??d30,inf(man.d30)]]}
 function scroll_(){const f=$("float"),c=$("contact");if(f&&c)f.classList.toggle("show",scrollY>innerHeight*.7&&c.getBoundingClientRect().top>innerHeight);$("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`;if(!still)document.querySelectorAll(".frame").forEach(f=>{const r=f.getBoundingClientRect();f.style.setProperty("--py",-Math.max(0,Math.min(1,1-r.bottom/(innerHeight+r.height)))*10+"%")})}
