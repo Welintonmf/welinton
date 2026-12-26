@@ -66,15 +66,23 @@ const tiktok=user=>async()=>{
   if(!Number.isInteger(n)) throw new Error("followerCount ausente");
   return {n,aprox:false};
 };
+const instagramApi=(user,token)=>async()=>{
+  const j=await json("https://graph.instagram.com/me?fields=username,followers_count&access_token="+encodeURIComponent(token));
+  if(j.username?.toLowerCase()!==user) throw new Error("o token é de outra conta: @"+j.username);
+  if(!Number.isInteger(j.followers_count)) throw new Error("followers_count ausente");
+  return {n:j.followers_count,aprox:false};
+};
 const sources=[
  ["YouTube",e.YOUTUBE_API_KEY,youtube],
- ["Instagram Welinton",true,instagram("welintonpro"),true],
- ["Instagram Welinton Live",true,instagram("welintonofc"),true],
+ ["Instagram Welinton",true,e.IG_PRO_TOKEN?instagramApi("welintonpro",e.IG_PRO_TOKEN):instagram("welintonpro"),true],
+ ["Instagram Welinton Live",true,e.IG_LIVE_TOKEN?instagramApi("welintonofc",e.IG_LIVE_TOKEN):instagram("welintonofc"),true],
  ["TikTok",true,tiktok("welintongod"),true]
 ];
 let failed=false;
 const dia=new Date().toISOString().slice(0,10);
 data._tentativas??={};data._erros??={};
+if(e.IG_PRO_TOKEN) delete data._tentativas["Instagram Welinton"];
+if(e.IG_LIVE_TOKEN) delete data._tentativas["Instagram Welinton Live"];
 for(const [name,secret,get,daily] of sources){
   if(daily&&data._tentativas[name]===dia){console.log(name+": já consultado hoje");continue}
   if(daily) data._tentativas[name]=dia;
