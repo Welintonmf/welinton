@@ -34,6 +34,15 @@ async function youtube(){
     .map(p=>({title:p.snippet.title,n:p.contentDetails.itemCount,thumb:thumb(p.snippet.thumbnails),url:"https://www.youtube.com/playlist?list="+p.id}));
   data._conteudo=list.sort((a,b)=>b.views-a.views);
   console.log("Publicações: "+list.length+", playlists: "+data._playlists.length);
+  if(e.YT_REFRESH_TOKEN) try{
+    const t=await json("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({client_id:e.YT_CLIENT_ID,client_secret:e.YT_CLIENT_SECRET,refresh_token:e.YT_REFRESH_TOKEN,grant_type:"refresh_token"})});
+    const rep=q=>json("https://youtubeanalytics.googleapis.com/v2/reports?"+new URLSearchParams({ids:"channel=="+c.id,metrics:"views",...q}),{headers:{Authorization:"Bearer "+t.access_token}});
+    const d=new Date(),dia=x=>new Date(x).toISOString().slice(0,10);
+    const mes=await rep({dimensions:"month",startDate:"2015-01-01",endDate:dia(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1))});
+    const ult=await rep({startDate:dia(Date.now()-30*864e5),endDate:dia(Date.now()-864e5)});
+    (data._metricas??={}).YouTube={meses:Object.fromEntries(mes.rows??[]),d30:ult.rows?.[0]?.[0],at:new Date().toISOString()};
+    console.log("YouTube Analytics: "+(mes.rows?.length??0)+" meses");
+  }catch(x){console.log("::warning::YouTube Analytics: "+x.message)}
   data._yt={views:Number(c.statistics.viewCount),at:new Date().toISOString()};
   return Number(c.statistics.subscriberCount);
 }
