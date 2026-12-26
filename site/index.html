@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WELINTON | WELINTON LIVE</title>
+<meta name="claude:search" content="Trilingual brand website and media kit for WELINTON and WELINTON LIVE. Visitors browse platforms, content and partnership formats in a dark editorial layout.">
+<meta name="description" content="Culture. Content. Connection.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101010;--s:#191919;--l:#292929;--t:#fff;--m:#aaa;--r:#E3343D;--g:#B99A63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--t);font:400 1rem/1.6 'Instrument Sans',system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo,.big{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:.95}
+h1{font-size:clamp(3.6rem,10vw,8.5rem);font-weight:800}
+h2{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:2rem}
+h3{font-size:1.6rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--l);display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding:.8rem 6vw}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--r);transform-origin:left;transform:scaleX(0)}
+.logo{font-size:1.5rem;font-weight:800}.logo small{font:500 .7rem 'Instrument Sans',sans-serif;color:var(--r);margin-left:.6rem}
+nav{display:flex;gap:1.5rem;color:var(--m);font-size:.9rem}
+button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--m);padding:.3rem .45rem;cursor:pointer}
+button[aria-pressed=true]{color:var(--t);border-color:var(--r)}
+section{padding:clamp(4rem,10vw,8rem) 6vw;border-bottom:1px solid var(--l)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center;min-height:85vh;padding-block:3rem}
+.lead{color:var(--m);font-size:1.2rem;max-width:36ch;margin:1.5rem 0 2rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border:1px solid var(--l);margin:0 .6rem .6rem 0}.btn.p{background:var(--r);border-color:var(--r);color:#101010;font-weight:500}
+.photo{aspect-ratio:4/5;background:radial-gradient(circle at 70% 20%,#3a1a1c,var(--s) 60%);border-bottom:2px solid var(--g);display:flex;align-items:end;padding:1.5rem;color:var(--m);background-size:cover;background-position:center}
+.about{font-size:clamp(1.3rem,2.6vw,2rem);max-width:32ch;line-height:1.4}
+.big{font-size:clamp(3rem,11vw,9rem);font-weight:800;color:var(--r)}
+.note{color:var(--m);max-width:60ch}
+.row{display:grid;grid-template-columns:1fr 2fr auto;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--l);align-items:baseline}
+.row p{color:var(--m)}.row a:hover{color:var(--r)}
+.empty{border:1px dashed var(--l);padding:3rem 1.5rem;color:var(--m);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}.grid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tabs{margin-bottom:1.5rem}
+.cta{background:var(--s);text-align:center}.cta h2{font-size:clamp(3rem,8vw,6rem)}
+footer{padding:2rem 6vw;color:var(--m)}
+@media(max-width:800px){nav{display:none}.hero,.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top">WELINTON<small>LIVE</small></a><nav id="nav"></nav><div id="langs"></div><i id="bar"></i></header>
+<main id="app"></main>
+<script>
+// ===== EDITE AQUI (somente dados reais) =====
+const C={
+ whatsapp:"5532984566048", // ex.: 5532999999999
+ email:"",
+ photo:"foto.jpg",
+ updatedAt:"", // ex.: 2027-01-05T14:00:00
+ accounts:[ // followers: número real ou null
+  {n:"YouTube",url:"https://www.youtube.com/@WelintonLive",followers:null},
+  {n:"Instagram Welinton",url:"https://www.instagram.com/welintonpro",followers:null},
+  {n:"Instagram Welinton Live",url:"https://www.instagram.com/welintonofc",followers:null},
+  {n:"TikTok",url:"https://www.tiktok.com/@welintongod",followers:null},
+  {n:"YouTube Shorts",url:"https://www.youtube.com/@WelintonLive/shorts",followers:null,noSum:true}
+ ],
+ // tab: video | live | short | personal | gaming | reel | tiktok
+ content:[] // {tab,title,url,thumb,views,pinned,hidden}
+};
+const T={
+pt:{nav:["Sobre","Audiência","Conteúdo","Parcerias"],sub:"Conectando marcas e públicos por meio do entretenimento e do conteúdo digital.",b1:"Propor parceria",b2:"Conhecer o ecossistema",photo:"Espaço reservado para a foto principal",about:"WELINTON é a marca pessoal. WELINTON LIVE é a operação de entretenimento, transmissões e vídeos distribuída em várias plataformas.",aud:"Comunidade total",wait:"Os números aparecem após a primeira atualização com dados verificados.",sum:"Audiência combinada: uma pessoa pode seguir mais de um perfil. Inclui",upd:"Atualizado em",fol:"seguidores",plat:"Um ecossistema de distribuição",pd:["Vídeos e transmissões","Marca pessoal e lifestyle","Games e entretenimento","Vídeos curtos","Formato vertical no YouTube"],port:"Conteúdo",tabs:["Vídeos","Lives","Shorts","Welinton","Welinton Live","Reels","TikTok"],none:"Seleção em preparação.",views:"visualizações",part:"Formatos de parceria",ps:[["Lives patrocinadas","Sua marca presente durante a transmissão."],["Vídeos patrocinados","Conteúdo criado em torno do seu produto ou serviço."],["Campanhas multiplataforma","Uma ideia adaptada a cada canal."],["Embaixador de marca","Relacionamento contínuo."],["Product placement","Produtos integrados ao conteúdo."],["Reviews e demonstrações","Seu produto apresentado em uso."],["Projetos sob medida","Formatos desenhados para o seu objetivo."]],cta:"Vamos construir algo juntos.",mail:"E-mail comercial",soon:"Contato comercial em configuração.",msg:"Olá, Welinton. Gostaria de conversar sobre uma parceria comercial.",subj:"Proposta de parceria comercial"},
+en:{nav:["About","Audience","Content","Partnerships"],sub:"Connecting brands and audiences through entertainment and digital content.",b1:"Partner with me",b2:"Explore the ecosystem",photo:"Reserved for the main portrait",about:"WELINTON is the personal brand. WELINTON LIVE is its entertainment, streaming and video operation, distributed across platforms.",aud:"Total community",wait:"Figures appear after the first update with verified data.",sum:"Combined audience: one person may follow several profiles. Includes",upd:"Updated",fol:"followers",plat:"A distribution ecosystem",pd:["Videos and livestreams","Personal brand and lifestyle","Gaming and entertainment","Short videos","Vertical format on YouTube"],port:"Content",tabs:["Videos","Livestreams","Shorts","Welinton","Welinton Live","Reels","TikTok"],none:"Selection in progress.",views:"views",part:"Partnership formats",ps:[["Sponsored livestreams","Your brand present during the broadcast."],["Sponsored videos","Content built around your product or service."],["Multiplatform campaigns","One idea adapted to each channel."],["Brand ambassador","An ongoing relationship."],["Product placement","Products woven into the content."],["Reviews and demonstrations","Your product shown in use."],["Custom projects","Formats designed around your goal."]],cta:"Let’s build something together.",mail:"Business email",soon:"Business contact being set up.",msg:"Hello, Welinton. I would like to discuss a business partnership.",subj:"Partnership proposal"},
+es:{nav:["Perfil","Audiencia","Contenido","Alianzas"],sub:"Conectamos marcas y audiencias a través del entretenimiento y el contenido digital.",b1:"Proponer alianza",b2:"Conocer el ecosistema",photo:"Espacio reservado para la foto principal",about:"WELINTON es la marca personal. WELINTON LIVE es su operación de entretenimiento, transmisiones y videos en varias plataformas.",aud:"Comunidad total",wait:"Las cifras aparecen tras la primera actualización con datos verificados.",sum:"Audiencia combinada: una persona puede seguir varios perfiles. Incluye",upd:"Actualizado",fol:"seguidores",plat:"Un ecosistema de distribución",pd:["Videos y transmisiones","Marca personal y estilo de vida","Videojuegos y entretenimiento","Videos cortos","Formato vertical en YouTube"],port:"Contenido",tabs:["Videos","Directos","Shorts","Welinton","Welinton Live","Reels","TikTok"],none:"Selección en preparación.",views:"visualizaciones",part:"Formatos de alianza",ps:[["Directos patrocinados","Su marca presente durante la transmisión."],["Videos patrocinados","Contenido creado en torno a su producto o servicio."],["Campañas multiplataforma","Una idea adaptada a cada canal."],["Embajador de marca","Una relación continua."],["Product placement","Productos integrados en el contenido."],["Reseñas y demostraciones","Su producto mostrado en uso."],["Proyectos a medida","Formatos diseñados para su objetivo."]],cta:"Construyamos algo juntos.",mail:"Correo comercial",soon:"Contacto comercial en configuración.",msg:"Hola, Welinton. Me gustaría conversar sobre una alianza comercial.",subj:"Propuesta de alianza comercial"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const url=u=>/^(https:\/\/|data:image\/|foto\.jpg$)/.test(u||"")?esc(u):"";
+let lang="pt",tab=0;
+const keys=["video","live","short","personal","gaming","reel","tiktok"];
+function render(){
+ const t=T[lang],loc={pt:"pt-BR",en:"en-US",es:"es-ES"}[lang],num=n=>n.toLocaleString(loc);
+ document.documentElement.lang=loc;
+ const acc=C.accounts.filter(a=>a.followers!=null&&!a.noSum),total=acc.reduce((s,a)=>s+a.followers,0);
+ const items=C.content.filter(i=>i.tab===keys[tab]&&!i.hidden).sort((a,b)=>(!!b.pinned-!!a.pinned)||b.views-a.views);
+ const contact=(C.whatsapp?`<a class="btn p" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(t.msg)}">WhatsApp</a>`:"")+(C.email?`<a class="btn" href="mailto:${esc(C.email)}?subject=${encodeURIComponent(t.subj)}">${t.mail}</a>`:"")||`<p class="note" style="margin:auto">${t.soon}</p>`;
+ $("nav").innerHTML=["about","audience","content","partners"].map((h,i)=>`<a href="#${h}">${t.nav[i]}</a>`).join("");
+ $("langs").innerHTML=Object.keys(T).map(l=>`<button data-l="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
+ $("app").innerHTML=`
+<section class="hero" id="top"><div><h1>CULTURE.<br>CONTENT.<br>CONNECTION.</h1><p class="lead">${t.sub}</p><a class="btn p" href="#contact">${t.b1}</a><a class="btn" href="#platforms">${t.b2}</a></div>
+<div class="photo" ${url(C.photo)?`style="background-image:url('${url(C.photo)}')" role="img" aria-label="Welinton"`:""}>${C.photo?"":t.photo}</div></section>
+<section id="about"><p class="about">${t.about}</p></section>
+<section id="audience"><h2>${t.aud}</h2>${acc.length?`<div class="big">${num(total)}</div><p class="note">${t.sum}: ${acc.map(a=>esc(a.n)).join(", ")}.${C.updatedAt?` ${t.upd}: ${new Date(C.updatedAt).toLocaleString(loc)}.`:""}</p>`:`<p class="empty">${t.wait}</p>`}</section>
+<section id="platforms"><h2>${t.plat}</h2>${C.accounts.map((a,i)=>`<div class="row"><h3>${url(a.url)?`<a href="${url(a.url)}" target="_blank" rel="noopener">${esc(a.n)}</a>`:esc(a.n)}</h3><p>${t.pd[i]||""}</p><span>${a.followers!=null?num(a.followers)+" "+t.fol:""}</span></div>`).join("")}</section>
+<section id="content"><h2>${t.port}</h2><div class="tabs">${t.tabs.map((n,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${n}</button>`).join("")}</div>${items.length?`<div class="grid">${items.map(i=>`<a href="${url(i.url)}" target="_blank" rel="noopener">${url(i.thumb)?`<img loading="lazy" alt="" src="${url(i.thumb)}">`:""}<p>${esc(i.title)}</p><p class="note">${i.views!=null?num(i.views)+" "+t.views:""}</p></a>`).join("")}</div>`:`<p class="empty">${t.none}</p>`}</section>
+<section id="partners"><h2>${t.part}</h2>${t.ps.map(p=>`<div class="row"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("")}<a class="btn p" href="#contact">${t.b1}</a></section>
+<section class="cta" id="contact"><h2>${t.cta}</h2>${contact}</section>
+<footer>WELINTON, WELINTON LIVE © ${new Date().getFullYear()}</footer>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const{l,t}=b.dataset;if(l){lang=l;try{localStorage.setItem("lang",l)}catch{}}if(t)tab=+t;render();document.querySelector(l?`[data-l="${l}"]`:`[data-t="${t}"]`).focus({preventScroll:true})});
+addEventListener("scroll",()=>$("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`,{passive:true});
+try{const s=localStorage.getItem("lang");if(T[s])lang=s}catch{}
+render();
+const load=()=>fetch("dados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const dates=[];C.accounts.forEach(a=>{const x=d[a.n];if(x){a.followers=x.followers;dates.push(x.at)}});C.updatedAt=dates.sort()[0]||"";render()}).catch(()=>{});
+load();setInterval(load,9e5);
+</script>
+</body>
+</html>
