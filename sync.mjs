@@ -92,6 +92,8 @@ const dia=new Date().toISOString().slice(0,10);
 data._tentativas??={};data._erros??={};
 if(e.IG_PRO_TOKEN) delete data._tentativas["Instagram Welinton"];
 if(e.IG_LIVE_TOKEN) delete data._tentativas["Instagram Welinton Live"];
+// A trava de variação vale só para leitura de página; o dado da API oficial é aceito
+const oficial={"Instagram Welinton":!!e.IG_PRO_TOKEN,"Instagram Welinton Live":!!e.IG_LIVE_TOKEN};
 for(const [name,secret,get,daily] of sources){
   if(daily&&data._tentativas[name]===dia){console.log(name+": já consultado hoje");continue}
   if(daily) data._tentativas[name]=dia;
@@ -99,7 +101,7 @@ for(const [name,secret,get,daily] of sources){
   try{
     const res=await get(),n=daily?res.n:res;
     const old=data[name]?.followers;
-    if(daily&&(n<=0||(old&&Math.abs(n-old)/old>0.5))) throw new Error("valor suspeito ("+n+", anterior "+old+")");
+    if(daily&&(n<0||(!oficial[name]&&old&&Math.abs(n-old)/old>0.5))) throw new Error("valor suspeito ("+n+", anterior "+old+")");
     if(!Number.isFinite(n)) throw new Error("resposta sem número");
     if(daily&&res.aprox&&old&&Math.abs(n-old)<=n*0.01){console.log(name+": página só mostra valor abreviado ("+n+"), mantido o exato "+old+" com a data anterior");continue}
     data[name]={followers:n,at:new Date().toISOString(),...(res.aprox&&{aprox:true})};
