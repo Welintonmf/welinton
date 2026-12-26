@@ -7,13 +7,12 @@ async function json(url,opt){
   if(!r.ok||(j.error&&j.error.code!=="ok")) throw new Error("HTTP "+r.status+" "+(j.error?.message??j.error_description??""));
   return j;
 }
-const instagram=token=>async()=>(await json("https://graph.instagram.com/me?fields=username,followers_count&access_token="+encodeURIComponent(token))).followers_count;
 async function youtube(){
   const api=(path,q)=>json("https://www.googleapis.com/youtube/v3/"+path+"?"+new URLSearchParams({...q,key:e.YOUTUBE_API_KEY}));
   const c=(await api("channels",{part:"statistics,contentDetails",forHandle:"WelintonLive"})).items[0];
   let ids=[],pageToken="";
   do{const p=await api("playlistItems",{part:"contentDetails",playlistId:c.contentDetails.relatedPlaylists.uploads,maxResults:50,pageToken});
-    ids.push(...p.items.map(i=>i.contentDetails.videoId));pageToken=p.nextPageToken??""}while(pageToken&&ids.length<500);
+    ids.push(...p.items.map(i=>i.contentDetails.videoId));pageToken=p.nextPageToken??""}while(pageToken&&ids.length<5000);
   const cur=JSON.parse(await readFile("curadoria.json","utf8").catch(x=>{if(x.code==="ENOENT")return"{}";throw x}));
   const list=[];
   for(let i=0;i<ids.length;i+=50){
@@ -27,29 +26,64 @@ async function youtube(){
         url:"https://www.youtube.com/watch?v="+x.id,thumb:(x.snippet.thumbnails.maxres??x.snippet.thumbnails.high).url});
     }
   }
-  data._conteudo=list;
+  const n={};
+  data._conteudo=[...list].sort((a,b)=>b.views-a.views).filter(x=>(n[x.tab]=(n[x.tab]??0)+1)<=30||x.pinned);
+  console.log("Publicações encontradas: "+list.length+" "+JSON.stringify(n));
   data._yt={views:Number(c.statistics.viewCount),at:new Date().toISOString()};
   return Number(c.statistics.subscriberCount);
 }
+async function page(url){
+  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0 (compatible; WelintonSite/1.0; +https://welintonmf.github.io/welinton/)","Accept-Language":"en-US,en"},signal:AbortSignal.timeout(20000)});
+  if(!r.ok) throw new Error("página recusou o acesso, HTTP "+r.status);
+  return r.text();
+}
+function toNumber(t){
+  const m=String(t).trim().match(/^(\d[\d.,]*)\s*(k|m|b|mil|mi|bi)?$/i);
+  if(!m) throw new Error("formato de número desconhecido: "+t);
+  const k={k:1e3,mil:1e3,m:1e6,mi:1e6,b:1e9,bi:1e9}[m[2]?.toLowerCase()];
+  return {n:k?Math.round(Number(m[1].replace(",","."))*k):Number(m[1].replace(/[.,]/g,"")),aprox:!!k};
+}
+const instagram=user=>async()=>{
+  const html=await page("https://www.instagram.com/"+user+"/");
+  const d=html.match(/<meta[^>]+(?:property="og:description"|name="description")[^>]*>/i)?.[0]?.match(/content="([^"]*)"/i)?.[1]?.replace(/&#064;|&#x40;/gi,"@");
+  if(!d||!d.toLowerCase().includes("@"+user+")")) throw new Error("sem os dados do perfil (provável tela de login ou bloqueio)");
+  const m=d.match(/([\d.,]+\s?[KMB]?)\s+Followers/i);
+  if(!m) throw new Error("campo de seguidores não encontrado");
+  return toNumber(m[1]);
+};
+const tiktok=user=>async()=>{
+  const html=await page("https://www.tiktok.com/@"+user);
+  const raw=html.match(/<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  if(!raw) throw new Error("bloco de dados não encontrado (provável bloqueio)");
+  const info=JSON.parse(raw).__DEFAULT_SCOPE__?.["webapp.user-detail"]?.userInfo;
+  if(info?.user?.uniqueId?.toLowerCase()!==user) throw new Error("os dados não são do perfil @"+user);
+  const n=info.stats?.followerCount;
+  if(!Number.isInteger(n)) throw new Error("followerCount ausente");
+  return {n,aprox:false};
+};
 const sources=[
  ["YouTube",e.YOUTUBE_API_KEY,youtube],
- ["Instagram Welinton",e.IG_PRO_TOKEN,instagram(e.IG_PRO_TOKEN)],
- ["Instagram Welinton Live",e.IG_LIVE_TOKEN,instagram(e.IG_LIVE_TOKEN)],
- ["TikTok",e.TT_REFRESH_TOKEN,async()=>{
-   const t=await json("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",body:new URLSearchParams({client_key:e.TT_CLIENT_KEY,client_secret:e.TT_CLIENT_SECRET,grant_type:"refresh_token",refresh_token:e.TT_REFRESH_TOKEN})});
-   if(t.refresh_token!==e.TT_REFRESH_TOKEN) console.log("::warning::TikTok enviou um novo refresh token. Gere e salve o token novamente se a próxima execução falhar.");
-   const u=await json("https://open.tiktokapis.com/v2/user/info/?fields=follower_count",{headers:{Authorization:"Bearer "+t.access_token}});
-   return u.data.user.follower_count}]
+ ["Instagram Welinton",true,instagram("welintonpro"),true],
+ ["Instagram Welinton Live",true,instagram("welintonofc"),true],
+ ["TikTok",true,tiktok("welintongod"),true]
 ];
 let failed=false;
-for(const [name,secret,get] of sources){
+const dia=new Date().toISOString().slice(0,10);
+data._tentativas??={};data._erros??={};
+for(const [name,secret,get,daily] of sources){
+  if(daily&&data._tentativas[name]===dia){console.log(name+": já consultado hoje");continue}
+  if(daily) data._tentativas[name]=dia;
   if(!secret){console.log(name+": sem credencial, ignorado");continue}
   try{
-    const n=await get();
+    const res=await get(),n=daily?res.n:res;
+    const old=data[name]?.followers;
+    if(daily&&(n<=0||(old&&Math.abs(n-old)/old>0.5))) throw new Error("valor suspeito ("+n+", anterior "+old+")");
     if(!Number.isFinite(n)) throw new Error("resposta sem número");
-    data[name]={followers:n,at:new Date().toISOString()};
+    if(daily&&res.aprox&&old&&Math.abs(n-old)<=n*0.01){console.log(name+": página só mostra valor abreviado ("+n+"), mantido o exato "+old+" com a data anterior");continue}
+    data[name]={followers:n,at:new Date().toISOString(),...(res.aprox&&{aprox:true})};
+    delete data._erros[name];
     console.log(name+": "+n);
-  }catch(err){failed=true;console.log("::error::"+name+": "+err.message+" (último valor mantido)")}
+  }catch(err){failed=true;data._erros[name]={erro:err.message,em:new Date().toISOString()};console.log("::error::"+name+": "+err.message+" (último valor mantido)")}
 }
 const hoje=new Date().toISOString().slice(0,10),snap={dia:hoje,youtube:data.YouTube?.followers,views:data._yt?.views};
 data._historico=[...(data._historico??[]).filter(x=>x.dia!==hoje),snap];
