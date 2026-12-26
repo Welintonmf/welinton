@@ -9,26 +9,31 @@ async function json(url,opt){
 }
 async function youtube(){
   const api=(path,q)=>json("https://www.googleapis.com/youtube/v3/"+path+"?"+new URLSearchParams({...q,key:e.YOUTUBE_API_KEY}));
-  const c=(await api("channels",{part:"statistics,contentDetails",forHandle:"WelintonLive"})).items[0];
-  let ids=[],pageToken="";
-  do{const p=await api("playlistItems",{part:"contentDetails",playlistId:c.contentDetails.relatedPlaylists.uploads,maxResults:50,pageToken});
-    ids.push(...p.items.map(i=>i.contentDetails.videoId));pageToken=p.nextPageToken??""}while(pageToken&&ids.length<5000);
+  const all=async(path,q)=>{const out=[];let pageToken="";do{const p=await api(path,{...q,maxResults:50,pageToken});out.push(...p.items);pageToken=p.nextPageToken??""}while(pageToken);return out};
+  const c=(await api("channels",{part:"statistics",forHandle:"WelintonLive"})).items[0];
   const cur=JSON.parse(await readFile("curadoria.json","utf8").catch(x=>{if(x.code==="ENOENT")return"{}";throw x}));
-  const list=[];
+  const thumb=t=>(t.maxres??t.high??t.medium??t.default)?.url;
+  // Listas geradas pelo YouTube para as abas do canal: Vídeos (UULF), Ao vivo (UULV) e Shorts (UUSH)
+  const tipo=new Map();
+  for(const [prefix,tab] of [["UULF","video"],["UUSH","short"],["UULV","live"]]){
+    const items=await all("playlistItems",{part:"contentDetails",playlistId:prefix+c.id.slice(2)}).catch(x=>{if(x.message.startsWith("HTTP 404"))return[];throw x});
+    console.log("Aba "+tab+": "+items.length);
+    for(const i of items) tipo.set(i.contentDetails.videoId,tab);
+  }
+  if(!tipo.size) throw new Error("nenhuma aba do canal retornou conteúdo");
+  const ids=[...tipo.keys()],list=[];
   for(let i=0;i<ids.length;i+=50){
-    const v=await api("videos",{part:"snippet,statistics,contentDetails,liveStreamingDetails,status",id:ids.slice(i,i+50).join(",")});
+    const v=await api("videos",{part:"snippet,statistics,status",id:ids.slice(i,i+50).join(",")});
     for(const x of v.items){
       if(x.status.privacyStatus!=="public"||x.snippet.liveBroadcastContent==="upcoming"||cur.ocultar?.includes(x.id))continue;
-      const [,d=0,h=0,m=0,s=0]=x.contentDetails.duration.match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/)??[];
-      const sec=d*86400+h*3600+m*60+ +s;
-      const tab=cur.tipo?.[x.id]??(x.liveStreamingDetails?"live":sec<=180?"short":"video");
-      list.push({id:x.id,tab,title:x.snippet.title,date:x.snippet.publishedAt,views:Number(x.statistics.viewCount??0),pinned:!!cur.fixar?.includes(x.id),
-        url:"https://www.youtube.com/watch?v="+x.id,thumb:(x.snippet.thumbnails.maxres??x.snippet.thumbnails.high).url});
+      list.push({id:x.id,tab:cur.tipo?.[x.id]??tipo.get(x.id),title:x.snippet.title,date:x.snippet.publishedAt,views:Number(x.statistics.viewCount??0),url:"https://www.youtube.com/watch?v="+x.id,thumb:thumb(x.snippet.thumbnails)});
     }
   }
-  const n={};
-  data._conteudo=[...list].sort((a,b)=>b.views-a.views).filter(x=>(n[x.tab]=(n[x.tab]??0)+1)<=30||x.pinned);
-  console.log("Publicações encontradas: "+list.length+" "+JSON.stringify(n));
+  const pl=await all("playlists",{part:"snippet,contentDetails,status",channelId:c.id});
+  data._playlists=pl.filter(p=>p.status.privacyStatus==="public"&&p.contentDetails.itemCount>0&&!cur.ocultarPlaylists?.includes(p.id))
+    .map(p=>({title:p.snippet.title,n:p.contentDetails.itemCount,thumb:thumb(p.snippet.thumbnails),url:"https://www.youtube.com/playlist?list="+p.id}));
+  data._conteudo=list.sort((a,b)=>b.views-a.views);
+  console.log("Publicações: "+list.length+", playlists: "+data._playlists.length);
   data._yt={views:Number(c.statistics.viewCount),at:new Date().toISOString()};
   return Number(c.statistics.subscriberCount);
 }
