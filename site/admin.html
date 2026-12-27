@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Gerenciar | Welinton</title>
+<style>body{background:#101010;color:#fff;font:1rem/1.5 system-ui,sans-serif;max-width:900px;margin:auto;padding:1.5rem}button,select,input{font:inherit;background:#191919;color:#fff;border:1px solid #555;padding:.5rem;margin:.2rem}button.p{background:#E3343D;border-color:#E3343D}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}.g img{width:100%;aspect-ratio:4/5;object-fit:cover}small{color:#aaa}</style></head><body>
+<h1>Presença e Influência</h1><p><small>Nada muda no site até você baixar o destaques.json e enviar para a pasta site no GitHub.</small></p>
+<p><label><input type="checkbox" id="ativo"> Mostrar a seção</label> <select id="modo"><option value="hibrido">Automático + Destaques</option><option value="auto">Automático</option><option value="manual">Manual</option></select></p>
+<p><button id="previa">Prévia</button><button class="p" id="baixar">Baixar destaques.json</button></p>
+<h2>Destaques (nesta ordem)</h2><div class="g" id="sel"></div><h2>Publicações disponíveis</h2><div class="g" id="disp"></div>
+<h2>Cadastro manual</h2><p><select id="p"><option>tiktok</option><option>instagram</option><option>youtube</option></select><select id="tipo"><option value="video">vídeo</option><option value="foto">foto</option></select><input id="url" placeholder="Link da publicação"><input id="title" placeholder="Título"><input id="views" type="number" placeholder="Visualizações"><input id="likes" type="number" placeholder="Curtidas"><input id="thumb" placeholder="Link da imagem (TikTok: deixe vazio)"><button id="add">Adicionar</button></p><ul id="man"></ul>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const get=f=>fetch(f,{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+let d,fotos=[];
+function draw(){localStorage.setItem("destaques",JSON.stringify(d));
+ const all=[...fotos,...d.manuais.filter(x=>x.tipo==="foto").map(x=>({...x,id:x.url}))];
+ const card=(x,b)=>`<div><img src="${esc(x.thumb)}" alt=""><small>${esc(x.title).slice(0,50)}</small><br>${b.map(([a,t])=>`<button data-a="${a}" data-id="${esc(x.id)}">${t}</button>`).join("")}</div>`;
+ $("sel").innerHTML=d.ordem.map(id=>all.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,[["up","←"],["down","→"],["rm","Remover"]])).join("");
+ $("disp").innerHTML=all.filter(x=>!d.ordem.includes(x.id)).map(x=>card(x,[["add","Destacar"]])).join("")||"<small>Nenhuma ainda. Rode o robô.</small>";
+ $("man").innerHTML=d.manuais.map((x,i)=>`<li>${esc(x.p)}: ${esc(x.url)} <button data-a="del" data-id="${i}">Excluir</button></li>`).join("")}
+document.onclick=e=>{const{a,id}=e.target.dataset;if(!a)return;const i=d.ordem.indexOf(id),j=a==="up"?i-1:i+1;
+ if(a==="add")d.ordem.push(id);if(a==="rm")d.ordem.splice(i,1);if((a==="up"||a==="down")&&j>=0&&j<d.ordem.length)[d.ordem[i],d.ordem[j]]=[d.ordem[j],d.ordem[i]];if(a==="del")d.manuais.splice(+id,1);draw()};
+$("add").onclick=()=>{const x={};for(const k of["p","tipo","url","title","thumb","views","likes"]){const v=$(k).value.trim();if(v)x[k]=k==="views"||k==="likes"?Number(v):v}if(!x.url?.startsWith("https://"))return;d.manuais.push(x);draw()};
+$("ativo").onchange=e=>{d.ativo=e.target.checked;draw()};$("modo").onchange=e=>{d.modo=e.target.value;draw()};
+$("previa").onclick=()=>open("./?previa#presenca");
+$("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="destaques.json";a.click()};
+Promise.all([get("dados.json"),get("destaques.json")]).then(([dados,pub])=>{let r;try{r=JSON.parse(localStorage.getItem("destaques"))}catch{}
+ d={ativo:true,modo:"hibrido",ordem:[],manuais:[],...(r||pub)};fotos=(dados._metricas?.["Instagram Welinton"]?.posts||[]).filter(x=>!x.reel);$("ativo").checked=d.ativo;$("modo").value=d.modo;draw()});
+</script></body></html>
