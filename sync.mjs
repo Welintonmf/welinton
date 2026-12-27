@@ -30,8 +30,16 @@ async function youtube(){
     }
   }
   const pl=await all("playlists",{part:"snippet,contentDetails,status",channelId:c.id});
-  data._playlists=pl.filter(p=>p.status.privacyStatus==="public"&&p.contentDetails.itemCount>0&&!cur.ocultarPlaylists?.includes(p.id))
-    .map(p=>({title:p.snippet.title,n:p.contentDetails.itemCount,thumb:thumb(p.snippet.thumbnails),url:"https://www.youtube.com/playlist?list="+p.id}));
+  // Fica de fora: a playlist de envio para reacts e as que só têm vídeos privados ou removidos
+  const limpa=t=>t.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  data._playlists=[];
+  for(const p of pl){
+    if(p.status.privacyStatus!=="public"||cur.ocultarPlaylists?.includes(p.id)||limpa(p.snippet.title).includes("videos para react"))continue;
+    const itens=await all("playlistItems",{part:"status",playlistId:p.id}).catch(x=>{if(x.message.startsWith("HTTP 404"))return[];throw x});
+    const n=itens.filter(i=>["public","unlisted"].includes(i.status?.privacyStatus)).length;
+    if(!n){console.log("Playlist ignorada (sem vídeos visíveis): "+p.snippet.title);continue}
+    data._playlists.push({title:p.snippet.title,n,thumb:thumb(p.snippet.thumbnails),url:"https://www.youtube.com/playlist?list="+p.id});
+  }
   data._conteudo=list.sort((a,b)=>b.views-a.views);
   console.log("Publicações: "+list.length+", playlists: "+data._playlists.length);
   if(e.YT_REFRESH_TOKEN) try{
