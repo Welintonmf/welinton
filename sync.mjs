@@ -26,7 +26,7 @@ async function youtube(){
     const v=await api("videos",{part:"snippet,statistics,status",id:ids.slice(i,i+50).join(",")});
     for(const x of v.items){
       if(x.status.privacyStatus!=="public"||x.snippet.liveBroadcastContent==="upcoming"||cur.ocultar?.includes(x.id))continue;
-      list.push({id:x.id,tab:cur.tipo?.[x.id]??tipo.get(x.id),title:x.snippet.title,date:x.snippet.publishedAt,views:Number(x.statistics.viewCount??0),url:"https://www.youtube.com/watch?v="+x.id,thumb:thumb(x.snippet.thumbnails)});
+      list.push({id:x.id,tab:cur.tipo?.[x.id]??tipo.get(x.id),title:x.snippet.title,date:x.snippet.publishedAt,views:Number(x.statistics.viewCount??0),likes:x.statistics.likeCount==null?undefined:Number(x.statistics.likeCount),url:"https://www.youtube.com/watch?v="+x.id,thumb:thumb(x.snippet.thumbnails)});
     }
   }
   const pl=await all("playlists",{part:"snippet,contentDetails,status",channelId:c.id});
@@ -100,14 +100,17 @@ async function igStats(root,host,token,key){
     try{m.meses[mes]=await views(ini/1000,fim/1000)}catch(x){aviso(mes,x);break}
   }
   const hoje=d.toISOString().slice(0,10);
-  if(m.totalDia===hoje) return;
+  if(m.totalDia===hoje&&m.posts) return;
   try{
     let ids=[],after="";
-    do{const p=await get(root+"/media",{fields:"id",limit:100,...(after&&{after})});ids.push(...p.data.map(x=>x.id));after=p.paging?.next?p.paging.cursors.after:""}while(after&&ids.length<300);
-    let soma=0,n=0;
-    for(let i=0;i<ids.length;i+=10) await Promise.all(ids.slice(i,i+10).map(async id=>{
-      try{const r=(await get(host+id+"/insights",{metric:"views"})).data?.[0];const v=r?.total_value?.value??r?.values?.[0]?.value;if(v!=null){soma+=v;n++}}catch{}
+    do{const p=await get(root+"/media",{fields:"id,media_type,media_product_type,caption,permalink,timestamp,like_count,thumbnail_url,media_url",limit:100,...(after&&{after})});ids.push(...p.data);after=p.paging?.next?p.paging.cursors.after:""}while(after&&ids.length<300);
+    let soma=0,n=0;const posts=[];
+    for(let i=0;i<ids.length;i+=10) await Promise.all(ids.slice(i,i+10).map(async o=>{const id=o.id,post={id,conta:key,reel:o.media_product_type==="REELS"||o.media_type==="VIDEO",title:(o.caption??"").slice(0,90),url:o.permalink,date:o.timestamp,likes:o.like_count,thumb:o.thumbnail_url??o.media_url};posts.push(post);
+      try{const r=(await get(host+id+"/insights",{metric:"views"})).data?.[0];const v=r?.total_value?.value??r?.values?.[0]?.value;if(v!=null){soma+=v;n++;post.views=v}}catch{}
     }));
+    const reels=posts.filter(x=>x.reel).sort((a,b)=>(b.views??-1)-(a.views??-1)).slice(0,90);
+    const fotos=key==="Instagram Welinton"?posts.filter(x=>!x.reel).sort((a,b)=>b.date.localeCompare(a.date)):[];
+    m.posts=[...reels,...fotos];
     if(n){m.total=soma;m.n=n;m.totalDia=hoje}
     console.log(key+": "+n+" de "+ids.length+" publicações com visualizações");
   }catch(x){aviso("publicações",x)}
@@ -157,5 +160,12 @@ for(const [name,secret,get,daily] of sources){
 }
 const hoje=new Date().toISOString().slice(0,10),snap={dia:hoje,youtube:data.YouTube?.followers,views:data._yt?.views};
 data._historico=[...(data._historico??[]).filter(x=>x.dia!==hoje),snap];
+// Cadastros manuais do TikTok: capa e título pelo oEmbed oficial
+const dest=JSON.parse(await readFile("site/destaques.json","utf8").catch(()=>"{}"));
+data._oembed??={};
+for(const x of dest.manuais??[]) if(x.url?.startsWith("https://www.tiktok.com/")) try{
+  const j=await json("https://www.tiktok.com/oembed?url="+encodeURIComponent(x.url));
+  data._oembed[x.url]={thumb:j.thumbnail_url,title:j.title};
+}catch(err){console.log("::warning::oEmbed TikTok: "+err.message)}
 await writeFile(file,JSON.stringify(data,null,2));
 if(failed) process.exitCode=1;
