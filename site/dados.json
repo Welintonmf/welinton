@@ -1,15 +1,15 @@
 {
   "YouTube": {
     "followers": 933,
-    "at": "2026-12-27T02:05:44.049Z"
+    "at": "2026-12-27T02:08:46.849Z"
   },
   "Instagram Welinton": {
     "followers": 177,
-    "at": "2026-12-27T02:05:45.282Z"
+    "at": "2026-12-27T02:08:47.757Z"
   },
   "Instagram Welinton Live": {
     "followers": 7911,
-    "at": "2026-12-27T02:05:46.203Z"
+    "at": "2026-12-27T02:08:48.428Z"
   },
   "TikTok": {
     "followers": 1963,
@@ -21,7 +21,7 @@
       "tab": "video",
       "title": "NOVO BUG no GTA 6! Como INVADIR QUALQUER OPERAÇÃO usando a POLÍCIA!",
       "date": "2026-12-07T13:00:06Z",
-      "views": 15860,
+      "views": 15857,
       "url": "https://www.youtube.com/watch?v=6Ui5aTLSYQo",
       "thumb": "https://i.ytimg.com/vi/6Ui5aTLSYQo/maxresdefault.jpg"
     },
@@ -39,7 +39,7 @@
       "tab": "video",
       "title": "Como Aumentar a VIDA Permanentemente no GTA 6!",
       "date": "2026-11-29T20:00:06Z",
-      "views": 9722,
+      "views": 9721,
       "url": "https://www.youtube.com/watch?v=F3W8k4nKGoE",
       "thumb": "https://i.ytimg.com/vi/F3W8k4nKGoE/maxresdefault.jpg"
     },
@@ -57,7 +57,7 @@
       "tab": "video",
       "title": "Como Conseguir o CARRO do JOHN WICK e seu VISUAL no GTA 6!",
       "date": "2026-12-02T18:45:08Z",
-      "views": 7118,
+      "views": 7129,
       "url": "https://www.youtube.com/watch?v=rOox2RHm5uA",
       "thumb": "https://i.ytimg.com/vi/rOox2RHm5uA/maxresdefault.jpg"
     },
@@ -174,7 +174,7 @@
       "tab": "video",
       "title": "Como Pegar a Melhor Roupa para Assaltos no GTA 6!",
       "date": "2026-12-03T20:00:21Z",
-      "views": 2497,
+      "views": 2493,
       "url": "https://www.youtube.com/watch?v=yFwMiQdopQI",
       "thumb": "https://i.ytimg.com/vi/yFwMiQdopQI/maxresdefault.jpg"
     },
@@ -714,7 +714,7 @@
       "tab": "video",
       "title": "NOVO BUG para Pegar a BUGATTI no GTA 6!",
       "date": "2026-12-25T22:05:51Z",
-      "views": 1304,
+      "views": 1309,
       "url": "https://www.youtube.com/watch?v=F6ebF7PtPrM",
       "thumb": "https://i.ytimg.com/vi/F6ebF7PtPrM/maxresdefault.jpg"
     },
@@ -1209,7 +1209,7 @@
       "tab": "short",
       "title": "Como vencer uma briga no GTA 4 #gta #gta4 #gta6 #gameplay #videogames",
       "date": "2026-09-06T13:46:56Z",
-      "views": 1098,
+      "views": 1099,
       "url": "https://www.youtube.com/watch?v=nP_U7ismsRA",
       "thumb": "https://i.ytimg.com/vi/nP_U7ismsRA/maxresdefault.jpg"
     },
@@ -1785,7 +1785,7 @@
       "tab": "video",
       "title": "Como Pegar a MELHOR CAMINHONETE do GTA 6!",
       "date": "2026-11-30T21:45:19Z",
-      "views": 721,
+      "views": 718,
       "url": "https://www.youtube.com/watch?v=ljkbB-PFWuU",
       "thumb": "https://i.ytimg.com/vi/ljkbB-PFWuU/maxresdefault.jpg"
     },
@@ -2195,15 +2195,6 @@
       "thumb": "https://i.ytimg.com/vi/aJBiP531g2s/maxresdefault.jpg"
     },
     {
-      "id": "uMu4ZvohO3U",
-      "tab": "video",
-      "title": "Como AUMENTAR TODOS os ATRIBUTOS no GTA 6!",
-      "date": "2026-12-23T21:00:07Z",
-      "views": 337,
-      "url": "https://www.youtube.com/watch?v=uMu4ZvohO3U",
-      "thumb": "https://i.ytimg.com/vi/uMu4ZvohO3U/maxresdefault.jpg"
-    },
-    {
       "id": "mfnkN8vnobM",
       "tab": "video",
       "title": "Como pegar a Roupa Tática Preta no GTA 6!",
@@ -2240,15 +2231,6 @@
       "thumb": "https://i.ytimg.com/vi/0-rXRxVOi0g/maxresdefault.jpg"
     },
     {
-      "id": "LH48sj8aGQw",
-      "tab": "video",
-      "title": "Como Pegar a BUGATTI SECRETA no GTA 6!",
-      "date": "2026-12-24T21:00:08Z",
-      "views": 324,
-      "url": "https://www.youtube.com/watch?v=LH48sj8aGQw",
-      "thumb": "https://i.ytimg.com/vi/LH48sj8aGQw/maxresdefault.jpg"
-    },
-    {
       "id": "GqqzMttJ6po",
       "tab": "short",
       "title": "Valheim #games #gaming #valheim #gameplay #jogos",
@@ -2256,6 +2238,24 @@
       "views": 319,
       "url": "https://www.youtube.com/watch?v=GqqzMttJ6po",
       "thumb": "https://i.ytimg.com/vi/GqqzMttJ6po/maxresdefault.jpg"
+    },
+    {
+      "id": "uMu4ZvohO3U",
+      "tab": "video",
+      "title": "Como AUMENTAR TODOS os ATRIBUTOS no GTA 6!",
+      "date": "2026-12-23T21:00:07Z",
+      "views": 318,
+      "url": "https://www.youtube.com/watch?v=uMu4ZvohO3U",
+      "thumb": "https://i.ytimg.com/vi/uMu4ZvohO3U/maxresdefault.jpg"
+    },
+    {
+      "id": "LH48sj8aGQw",
+      "tab": "video",
+      "title": "Como Pegar a BUGATTI SECRETA no GTA 6!",
+      "date": "2026-12-24T21:00:08Z",
+      "views": 316,
+      "url": "https://www.youtube.com/watch?v=LH48sj8aGQw",
+      "thumb": "https://i.ytimg.com/vi/LH48sj8aGQw/maxresdefault.jpg"
     },
     {
       "id": "Kos4VCunIOI",
@@ -2456,15 +2456,6 @@
       "thumb": "https://i.ytimg.com/vi/3vnlA2IjdWw/maxresdefault.jpg"
     },
     {
-      "id": "U1Hvsph8ROo",
-      "tab": "video",
-      "title": "Como Melhorar o Perfil Criminal no GTA 6!",
-      "date": "2026-12-22T13:00:09Z",
-      "views": 213,
-      "url": "https://www.youtube.com/watch?v=U1Hvsph8ROo",
-      "thumb": "https://i.ytimg.com/vi/U1Hvsph8ROo/maxresdefault.jpg"
-    },
-    {
       "id": "xT-we5OkHR0",
       "tab": "short",
       "title": "Valheim : Draugr Elite #games #jogos #gaming #valheim #gameplay",
@@ -2472,6 +2463,15 @@
       "views": 213,
       "url": "https://www.youtube.com/watch?v=xT-we5OkHR0",
       "thumb": "https://i.ytimg.com/vi/xT-we5OkHR0/maxresdefault.jpg"
+    },
+    {
+      "id": "U1Hvsph8ROo",
+      "tab": "video",
+      "title": "Como Melhorar o Perfil Criminal no GTA 6!",
+      "date": "2026-12-22T13:00:09Z",
+      "views": 212,
+      "url": "https://www.youtube.com/watch?v=U1Hvsph8ROo",
+      "thumb": "https://i.ytimg.com/vi/U1Hvsph8ROo/maxresdefault.jpg"
     },
     {
       "id": "1KcHafPahIU",
@@ -2528,15 +2528,6 @@
       "thumb": "https://i.ytimg.com/vi/7EgK0IhNjmg/maxresdefault.jpg"
     },
     {
-      "id": "YsvMjEAtV6Q",
-      "tab": "video",
-      "title": "Como PEGAR a SUBMETRALHADORA LENDÁRIA, BAZUCA e CARRO GRÁTIS no GTA 6!",
-      "date": "2026-12-09T18:39:07Z",
-      "views": 187,
-      "url": "https://www.youtube.com/watch?v=YsvMjEAtV6Q",
-      "thumb": "https://i.ytimg.com/vi/YsvMjEAtV6Q/maxresdefault.jpg"
-    },
-    {
       "id": "Ecgc431PVVI",
       "tab": "video",
       "title": "Como Pegar o Carro do Lobo de Wall Street no GTA 6!",
@@ -2544,6 +2535,15 @@
       "views": 185,
       "url": "https://www.youtube.com/watch?v=Ecgc431PVVI",
       "thumb": "https://i.ytimg.com/vi/Ecgc431PVVI/maxresdefault.jpg"
+    },
+    {
+      "id": "YsvMjEAtV6Q",
+      "tab": "video",
+      "title": "Como PEGAR a SUBMETRALHADORA LENDÁRIA, BAZUCA e CARRO GRÁTIS no GTA 6!",
+      "date": "2026-12-09T18:39:07Z",
+      "views": 185,
+      "url": "https://www.youtube.com/watch?v=YsvMjEAtV6Q",
+      "thumb": "https://i.ytimg.com/vi/YsvMjEAtV6Q/maxresdefault.jpg"
     },
     {
       "id": "EszXfUEuCDE",
@@ -2672,15 +2672,6 @@
       "thumb": "https://i.ytimg.com/vi/mYfEKZN1pwc/maxresdefault.jpg"
     },
     {
-      "id": "4s7BGS7Fxy0",
-      "tab": "video",
-      "title": "Como Pegar a MOTO RARA e a SMG EXCLUSIVA no GTA 6! + $10 MIL",
-      "date": "2026-12-24T14:21:33Z",
-      "views": 152,
-      "url": "https://www.youtube.com/watch?v=4s7BGS7Fxy0",
-      "thumb": "https://i.ytimg.com/vi/4s7BGS7Fxy0/maxresdefault.jpg"
-    },
-    {
       "id": "WulsBTmRXBw",
       "tab": "video",
       "title": "Onde achar o Carro com NITRO no GTA 6!",
@@ -2697,6 +2688,15 @@
       "views": 151,
       "url": "https://www.youtube.com/watch?v=9F_omL5Jb-A",
       "thumb": "https://i.ytimg.com/vi/9F_omL5Jb-A/maxresdefault.jpg"
+    },
+    {
+      "id": "4s7BGS7Fxy0",
+      "tab": "video",
+      "title": "Como Pegar a MOTO RARA e a SMG EXCLUSIVA no GTA 6! + $10 MIL",
+      "date": "2026-12-24T14:21:33Z",
+      "views": 150,
+      "url": "https://www.youtube.com/watch?v=4s7BGS7Fxy0",
+      "thumb": "https://i.ytimg.com/vi/4s7BGS7Fxy0/maxresdefault.jpg"
     },
     {
       "id": "rZrLwn9zT90",
@@ -2820,7 +2820,7 @@
       "tab": "video",
       "title": "Como Pegar a Porsche Rara no GTA 6!",
       "date": "2026-12-14T20:47:54Z",
-      "views": 135,
+      "views": 134,
       "url": "https://www.youtube.com/watch?v=TrsnKsU4i-Y",
       "thumb": "https://i.ytimg.com/vi/TrsnKsU4i-Y/maxresdefault.jpg"
     },
@@ -5221,7 +5221,7 @@
   ],
   "_yt": {
     "views": 374031,
-    "at": "2026-12-27T02:05:44.049Z"
+    "at": "2026-12-27T02:08:46.849Z"
   },
   "_historico": [
     {
@@ -5242,18 +5242,6 @@
   },
   "_erros": {},
   "_playlists": [
-    {
-      "title": "Dark Souls Remastered",
-      "n": 2,
-      "thumb": "https://i.ytimg.com/img/no_thumbnail.jpg",
-      "url": "https://www.youtube.com/playlist?list=PLKacSUNckxis"
-    },
-    {
-      "title": "Envie Vídeos para React",
-      "n": 7,
-      "thumb": "https://i.ytimg.com/vi/fj4rbcHWcRY/maxresdefault.jpg",
-      "url": "https://www.youtube.com/playlist?list=PLIt9-SdhtsQM"
-    },
     {
       "title": "Reacts",
       "n": 7,
@@ -5385,7 +5373,7 @@
         "2026-01": 3696
       },
       "d30": 42947,
-      "at": "2026-12-27T02:05:45.282Z",
+      "at": "2026-12-27T02:08:47.757Z",
       "total": 11722,
       "n": 11,
       "totalDia": "2026-12-27"
@@ -5404,8 +5392,8 @@
         "2026-02": 0,
         "2026-01": 0
       },
-      "d30": 3976011,
-      "at": "2026-12-27T02:05:46.203Z",
+      "d30": 3978273,
+      "at": "2026-12-27T02:08:48.428Z",
       "total": 6503258,
       "n": 300,
       "totalDia": "2026-12-27"
@@ -5423,7 +5411,7 @@
         "2026-11": 100361
       },
       "d30": 131510,
-      "at": "2026-12-27T02:05:44.049Z"
+      "at": "2026-12-27T02:08:46.849Z"
     }
   }
 }
