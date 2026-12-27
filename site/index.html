@@ -86,11 +86,11 @@ const C={
  email:"",
  photo:"foto.jpg",
  updatedAt:"", // ex.: 2027-01-05T14:00:00
- accounts:[ // followers: número real ou null
+ accounts:[
   {n:"YouTube",d:"YouTube: Welinton Live",url:"https://www.youtube.com/@WelintonLive",followers:null},
-  {n:"Instagram Welinton",url:"https://www.instagram.com/welintonpro",followers:null},
   {n:"Instagram Welinton Live",url:"https://www.instagram.com/welintonofc",followers:null},
   {n:"TikTok",url:"https://www.tiktok.com/@welintongod",followers:null},
+  {n:"Instagram Welinton",url:"https://www.instagram.com/welintonpro",followers:null}
  ],
  // tab: video | live | short | personal | gaming | reel | tiktok
  content:[] // {tab,title,url,thumb,views,pinned,hidden}
@@ -131,7 +131,7 @@ function render(){
 <section class="hero" id="top"><div class="glow"></div><div><p class="r">${t.role}</p><h1 class="r">${t.h1}</h1><p class="lead r">${t.sub}</p><div class="totais">${total?`<div class="total r"><b>${count(total)}</b><span>${t.tot.replace("{n}",acc.length)}</span></div>`:""}${vt?`<div class="total r"><b>${count(vt)}</b><span>${t.vt} ${redes}</span></div>`:""}</div><a class="btn p r" href="#contact">${t.b1}</a><a class="btn r" href="#results">${t.b2}</a></div>${photo}</section>
 <section id="results"><h2 class="r">${t.res}</h2>${total?`<div class="num r">${count(total)}</div>${C.updatedAt?`<p class="note r">${t.upd}: ${new Date(C.updatedAt).toLocaleDateString(loc)}</p>`:""}${gain>0?`<p class="stat r"><b>+${num(gain)}</b> ${t.grow} ${new Date(C.hist[0].dia+"T12:00").toLocaleDateString(loc)}</p>`:""}<div class="plats">${C.accounts.map(x=>{const yt=x.n==="YouTube",site=yt?"youtube.com":x.n==="TikTok"?"tiktok.com":"instagram.com";return `<a class="plat r" href="${url(x.url)}" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=${site}&sz=128" alt="" width="64" height="64" onerror="this.style.visibility='hidden'"><h3>${esc(x.d||x.n)}</h3><i></i><small>${t.fol}</small><b>${x.followers!=null?count(x.followers):"—"}</b>${stats(x.n).map(([v,note],i)=>`<small>${t.m[i]}</small>${v!=null?`<b>${count(v)}</b>${note?`<em>${note}</em>`:""}`:`<b class="na">—<em>${x.n==="TikTok"?t.na:t.col}</em></b>`}`).join("")}</a>`}).join("")}</div>`:`<p class="note">${t.wait}</p>`}</section>
 ${games}${["video","live","short"].map(sec).join("")}
-<section id="instagram"><h2>Instagram</h2><div class="insta">${[["welintonpro","Welinton"],["welintonofc","Welinton Live"]].map(([u,n])=>`<div><h3>${n}</h3><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${u}/" data-instgrm-version="14"><a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">@${u}</a></blockquote></div>`).join("")}</div></section>
+<section id="instagram"><h2>Instagram</h2><div class="insta">${[["welintonofc","Welinton Live"],["welintonpro","Welinton"]].map(([u,n])=>`<div><h3>${n}</h3><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${u}/" data-instgrm-version="14"><a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">@${u}</a></blockquote></div>`).join("")}</div></section>
 <section class="brand" id="about">${photo}<div><h2 class="r">${t.who}</h2><p class="about r">${t.about}</p><p class="words r">${t.words}</p><p class="note r">${t.eco}</p></div></section>
 ${C.audience?.length?`<section class="reach"><h2 class="r">${t.aud}</h2><div class="bars r">${C.audience.map(a=>`<div class="b"><span>${esc(a.label)}</span><i style="--w:${a.percent/100}"></i><b>${a.percent}%</b></div>`).join("")}</div></section>`:""}
 <section class="partners" id="partners"><h2 class="r">${t.part}</h2><div class="list">${ps.map(p=>`<div class="r"><h3>${p[0]}</h3><p>${p[1]}</p>${C.whatsapp?`<a class="ask" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t.msg+" "+t.f+": "+p[0])}">${t.ask2}</a>`:""}</div>`).join("")}</div></section>
