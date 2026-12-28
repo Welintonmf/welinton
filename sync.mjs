@@ -147,7 +147,7 @@ async function tiktokApi(){
     if(codigo.length<30) throw new Error("código curto demais, copie pelo botão da página tiktok.html");
   }
   const grant=novo?{grant_type:"authorization_code",code:codigo,redirect_uri:"https://welintonmf.github.io/welinton/tiktok.html"}:{grant_type:"refresh_token",refresh_token:abrir(data._tt.token)};
-  const t=await json("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",body:new URLSearchParams({client_key:e.TT_CLIENT_KEY.trim(),client_secret:e.TT_CLIENT_SECRET.trim(),...grant})});
+  const t=await json("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_key:e.TT_CLIENT_KEY.trim(),client_secret:e.TT_CLIENT_SECRET.trim(),...grant}).toString()});
   data._tt={marca:novo?marca:data._tt.marca,token:fechar(t.refresh_token)};
   const auth={Authorization:"Bearer "+t.access_token};
   const u=(await json("https://open.tiktokapis.com/v2/user/info/?fields=follower_count",{headers:auth})).data.user;
