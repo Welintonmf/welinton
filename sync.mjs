@@ -138,7 +138,15 @@ async function tiktokApi(){
   const abrir=s=>{const b=Buffer.from(s,"base64"),d=createDecipheriv("aes-256-gcm",key,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString()};
   const fechar=s=>{const iv=randomBytes(12),c=createCipheriv("aes-256-gcm",key,iv),x=Buffer.concat([c.update(s),c.final()]);return Buffer.concat([iv,c.getAuthTag(),x]).toString("base64")};
   const novo=e.TT_REFRESH_TOKEN&&data._tt?.marca!==marca;
-  const grant=novo?{grant_type:"authorization_code",code:e.TT_REFRESH_TOKEN.trim(),redirect_uri:"https://welintonmf.github.io/welinton/tiktok.html"}:{grant_type:"refresh_token",refresh_token:abrir(data._tt.token)};
+  let codigo=(e.TT_REFRESH_TOKEN??"").replace(/\s/g,"");
+  if(codigo.includes("code=")) codigo=new URLSearchParams(codigo.slice(codigo.indexOf("?")+1)).get("code")??codigo;
+  else if(codigo.includes("%")) try{codigo=decodeURIComponent(codigo)}catch{}
+  if(novo){
+    console.log("TikTok: trocando código novo, "+codigo.length+" caracteres");
+    if(codigo===e.TT_CLIENT_KEY.trim()||codigo===e.TT_CLIENT_SECRET.trim()) throw new Error("o segredo TT_REFRESH_TOKEN contém a chave do app, e não o código");
+    if(codigo.length<30) throw new Error("código curto demais, copie pelo botão da página tiktok.html");
+  }
+  const grant=novo?{grant_type:"authorization_code",code:codigo,redirect_uri:"https://welintonmf.github.io/welinton/tiktok.html"}:{grant_type:"refresh_token",refresh_token:abrir(data._tt.token)};
   const t=await json("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",body:new URLSearchParams({client_key:e.TT_CLIENT_KEY.trim(),client_secret:e.TT_CLIENT_SECRET.trim(),...grant})});
   data._tt={marca:novo?marca:data._tt.marca,token:fechar(t.refresh_token)};
   const auth={Authorization:"Bearer "+t.access_token};
