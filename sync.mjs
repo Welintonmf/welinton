@@ -1,3 +1,4 @@
+import {scryptSync,createHash,createCipheriv,createDecipheriv,randomBytes} from "node:crypto";
 import {readFile,writeFile} from "node:fs/promises";
 const e=process.env, file="site/dados.json";
 const data=JSON.parse(await readFile(file,"utf8"));
@@ -130,11 +131,35 @@ const instagramApi=(user,token)=>async()=>{
   }
   throw new Error(falhas.join(" | "));
 };
+const ttOficial=!!(e.TT_CLIENT_KEY&&e.TT_CLIENT_SECRET&&(e.TT_REFRESH_TOKEN||data._tt));
+// TikTok oficial. A autorização fica criptografada no dados.json; a chave é o segredo do app.
+async function tiktokApi(){
+  const key=scryptSync(e.TT_CLIENT_SECRET,"tiktok",32),marca=createHash("sha256").update(e.TT_REFRESH_TOKEN??"").digest("hex").slice(0,16);
+  const abrir=s=>{const b=Buffer.from(s,"base64"),d=createDecipheriv("aes-256-gcm",key,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString()};
+  const fechar=s=>{const iv=randomBytes(12),c=createCipheriv("aes-256-gcm",key,iv),x=Buffer.concat([c.update(s),c.final()]);return Buffer.concat([iv,c.getAuthTag(),x]).toString("base64")};
+  const novo=e.TT_REFRESH_TOKEN&&data._tt?.marca!==marca;
+  const grant=novo?{grant_type:"authorization_code",code:e.TT_REFRESH_TOKEN.trim(),redirect_uri:"https://welintonmf.github.io/welinton/tiktok.html"}:{grant_type:"refresh_token",refresh_token:abrir(data._tt.token)};
+  const t=await json("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",body:new URLSearchParams({client_key:e.TT_CLIENT_KEY.trim(),client_secret:e.TT_CLIENT_SECRET.trim(),...grant})});
+  data._tt={marca:novo?marca:data._tt.marca,token:fechar(t.refresh_token)};
+  const auth={Authorization:"Bearer "+t.access_token};
+  const u=(await json("https://open.tiktokapis.com/v2/user/info/?fields=follower_count",{headers:auth})).data.user;
+  try{
+    const posts=[];let cursor,mais=true;
+    while(mais&&posts.length<500){
+      const r=(await json("https://open.tiktokapis.com/v2/video/list/?fields=id,title,video_description,cover_image_url,share_url,view_count,like_count,create_time",{method:"POST",headers:{...auth,"Content-Type":"application/json"},body:JSON.stringify({max_count:20,cursor})})).data;
+      for(const v of r.videos) posts.push({id:"tt"+v.id,p:"tiktok",reel:true,title:(v.title||v.video_description||"").slice(0,90),url:v.share_url,thumb:v.cover_image_url,views:v.view_count,likes:v.like_count,date:new Date(v.create_time*1000).toISOString()});
+      mais=r.has_more;cursor=r.cursor;
+    }
+    console.log("TikTok: "+posts.length+" vídeos");
+    if(posts.length)(data._metricas??={}).TikTok={total:posts.reduce((s,x)=>s+(x.views??0),0),n:posts.length,posts:posts.sort((a,b)=>b.views-a.views).slice(0,90),at:new Date().toISOString()};
+  }catch(x){console.log("::warning::TikTok vídeos: "+x.message)}
+  return {n:u.follower_count,aprox:false};
+}
 const sources=[
  ["YouTube",e.YOUTUBE_API_KEY,youtube],
  ["Instagram Welinton",true,e.IG_PRO_TOKEN?instagramApi("welintonpro",e.IG_PRO_TOKEN):instagram("welintonpro"),true],
  ["Instagram Welinton Live",true,e.IG_LIVE_TOKEN?instagramApi("welintonofc",e.IG_LIVE_TOKEN):instagram("welintonofc"),true],
- ["TikTok",true,tiktok("welintongod"),true]
+ ["TikTok",true,ttOficial?tiktokApi:tiktok("welintongod"),true]
 ];
 let failed=false;
 const dia=new Date().toISOString().slice(0,10);
@@ -142,7 +167,8 @@ data._tentativas??={};data._erros??={};
 if(e.IG_PRO_TOKEN) delete data._tentativas["Instagram Welinton"];
 if(e.IG_LIVE_TOKEN) delete data._tentativas["Instagram Welinton Live"];
 // A trava de variação vale só para leitura de página; o dado da API oficial é aceito
-const oficial={"Instagram Welinton":!!e.IG_PRO_TOKEN,"Instagram Welinton Live":!!e.IG_LIVE_TOKEN};
+const oficial={"Instagram Welinton":!!e.IG_PRO_TOKEN,"Instagram Welinton Live":!!e.IG_LIVE_TOKEN,TikTok:ttOficial};
+if(ttOficial) delete data._tentativas.TikTok;
 for(const [name,secret,get,daily] of sources){
   if(daily&&data._tentativas[name]===dia){console.log(name+": já consultado hoje");continue}
   if(daily) data._tentativas[name]=dia;
