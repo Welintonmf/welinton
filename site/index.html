@@ -131,7 +131,7 @@ function render(){
  const count=n=>`<span data-n="${n}">${num(n)}</span>`;
  const photo=url(C.photo)?`<div class="frame r"><img src="${url(C.photo)}" alt="Welinton"></div>`:"";
  const sec=(k,i)=>{const n=list(k).length;return n?`<section id="${["videos","lives","shorts"][i]}"><div class="head"><h2 class="r">${t.tabs[i]}</h2><div class="nav2"><button data-p="${k}:-1" aria-label="←">←</button><span id="n-${k}"></span><button data-p="${k}:1" aria-label="→">→</button></div></div><div class="cards ${k} r" id="g-${k}"></div></section>`:""};
- const vs=["YouTube","Instagram Welinton","Instagram Welinton Live"].map(n=>[n,stats(n)[0][0]||0]).filter(x=>x[1]),vt=vs.reduce((a,x)=>a+x[1],0),redes=[...new Set(vs.map(x=>x[0].split(" ")[0]))].join(" + ");
+ const vs=["YouTube","Instagram Welinton","Instagram Welinton Live","TikTok"].map(n=>[n,stats(n)[0][0]||0]).filter(x=>x[1]),vt=vs.reduce((a,x)=>a+x[1],0),redes=[...new Set(vs.map(x=>x[0].split(" ")[0]))].join(" + ");
  const ps=[...t.ps.slice(0,4),t.sv,t.ps[4],t.ps[5],t.extra,t.ps[6]];
  const contact=(C.whatsapp?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t.msg)}">WhatsApp</a>`:"")+(C.email?`<a class="btn" href="mailto:${esc(C.email)}?subject=${encodeURIComponent(t.subj)}">${t.mail}</a>`:"");
  $("nav").innerHTML=ids.map((h,i)=>`<a href="#${h}">${[t.res,t.vnav,t.tabs[0],t.pnav,t.nav[3],t.nav[4]][i]}</a>`).join("");
@@ -156,7 +156,7 @@ ${C.whatsapp?`<a id="float" class="btn p" target="_blank" rel="noopener" href="h
 }
 const page={video:0,live:0,short:0,vert:0,dest:0,fotos:0,reels:0};let filtro="all";
 const todos=()=>Object.values(C.met||{}).flatMap(m=>m.posts||[]),manuais=()=>(C.dest?.manuais||[]).map(x=>{const o=C.oembed?.[x.url]||{};return{...x,id:x.url,title:x.title||o.title||"",thumb:x.thumb||o.thumb,man:true}});
-function verticais(){return[...todos().filter(x=>x.reel).map(x=>({...x,p:"instagram"})),...C.content.filter(x=>x.tab==="short").map(x=>({...x,p:"youtube"})),...manuais().filter(x=>x.tipo!=="foto")].filter(x=>filtro==="all"||x.p===filtro).sort((a,b)=>(b.views??-1)-(a.views??-1))}
+function verticais(){return[...todos().filter(x=>x.reel).map(x=>({...x,p:x.p||"instagram"})),...C.content.filter(x=>x.tab==="short").map(x=>({...x,p:"youtube"})),...manuais().filter(x=>x.tipo!=="foto"&&!(x.p==="tiktok"&&C.met?.TikTok?.posts?.length))].filter(x=>filtro==="all"||x.p===filtro).sort((a,b)=>(b.views??-1)-(a.views??-1))}
 function fotos(){return[...todos().filter(x=>!x.reel&&x.conta==="Instagram Welinton"),...manuais().filter(x=>x.tipo==="foto")].map(x=>({...x,p:"instagram"})).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))}
 const modo=()=>C.dest?.modo||"hibrido",escolhidas=()=>{const f=fotos();return(C.dest?.ordem||[]).map(id=>f.find(x=>x.id===id)).filter(Boolean)};
 function extras(t){const head=(h,k)=>`<div class="head"><h2 class="r">${h}</h2><div class="nav2"><button data-p="${k}:-1" aria-label="←">←</button><span id="n-${k}"></span><button data-p="${k}:1" aria-label="→">→</button></div></div>`,grid=(k,c)=>`<div class="cards ${c} r" id="g-${k}"></div>`;

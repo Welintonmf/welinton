@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Autorizar TikTok</title>
+<style>body{background:#101010;color:#fff;font:1rem/1.6 system-ui,sans-serif;max-width:640px;margin:auto;padding:2rem}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:.8rem;margin:.4rem 0;background:#191919;color:#fff;border:1px solid #555}button{background:#E3343D;color:#101010;border:0}</style></head><body>
+<h1>Autorizar TikTok</h1><div id="a"></div>
+<script>
+const q=new URLSearchParams(location.search),code=q.get("code"),a=document.getElementById("a");
+if(code){
+ a.innerHTML='<p>Código recebido. Copie e salve no GitHub, no segredo <b>TT_REFRESH_TOKEN</b>, e rode o robô <b>em seguida</b>. Ele vale por pouco tempo.</p><textarea id="c" rows="5" readonly></textarea><button id="b">Copiar código</button>';
+ c.value=code;b.onclick=()=>navigator.clipboard.writeText(code).then(()=>b.textContent="Copiado");
+ history.replaceState(null,"",location.pathname);
+}else{
+ a.innerHTML=(q.get("error")?"<p>A autorização não foi concluída. Tente de novo.</p>":"")+'<p>Cole a <b>Chave do cliente</b> do Sandbox (não o segredo).</p><input id="k" autocomplete="off"><button id="g">Autorizar com o TikTok</button>';
+ g.onclick=()=>{if(k.value.trim())location.href="https://www.tiktok.com/v2/auth/authorize/?"+new URLSearchParams({client_key:k.value.trim(),scope:"user.info.basic,user.info.stats,video.list",response_type:"code",redirect_uri:location.origin+location.pathname,state:crypto.randomUUID()})};
+}
+</script></body></html>
