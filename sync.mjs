@@ -192,7 +192,7 @@ for(const [name,secret,get,daily] of sources){
     console.log(name+": "+n);
   }catch(err){failed=true;data._erros[name]={erro:err.message,em:new Date().toISOString()};console.log("::error::"+name+": "+err.message+" (último valor mantido)")}
 }
-const hoje=new Date().toISOString().slice(0,10),snap={dia:hoje,youtube:data.YouTube?.followers,views:data._yt?.views};
+const hoje=new Date().toISOString().slice(0,10),snap={dia:hoje,youtube:data.YouTube?.followers,views:data._yt?.views,tt:data._metricas?.TikTok?.total};
 data._historico=[...(data._historico??[]).filter(x=>x.dia!==hoje),snap];
 // Cadastros manuais do TikTok: capa e título pelo oEmbed oficial
 const dest=JSON.parse(await readFile("site/destaques.json","utf8").catch(()=>"{}"));
