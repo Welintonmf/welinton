@@ -168,6 +168,8 @@ function list(k){if(k==="reels")return todos().filter(x=>x.reel&&x.conta==="Inst
 function draw(k){const g=$("g-"+k);if(!g)return;const t={...T[lang],...Y[lang]},loc={pt:"pt-BR",en:"en-US",es:"es-ES"}[lang],l=list(k),max=Math.ceil(l.length/6);page[k]=max?(page[k]+max)%max:0;
  g.innerHTML=l.slice(page[k]*6,page[k]*6+6).map((x,i)=>`<a href="${url(x.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="${url(x.thumb)}">${x.p?`<img class="selo" alt="${x.p}" src="https://www.google.com/s2/favicons?domain=${x.p}.com&sz=64">`:""}${x.views!=null?`<p class="views"><b>${x.views.toLocaleString(loc)}</b> ${t.views}</p>`:""}${x.likes!=null?`<p class="note">${x.likes.toLocaleString(loc)} ${t.likes}</p>`:""}${x.man&&x.views!=null?`<p class="note">${t.inf}</p>`:""}<p class="ttl">${esc(x.title)}</p><p class="note">${k==="fotos"||k==="dest"?"":"#"+(page[k]*6+i+1)}</p></a>`).join("");
  $("n-"+k).textContent=max?page[k]+1+" / "+max:t.col}
+// TikTok Studio, exportado em CSV: meses completos e 30 dias até 26/12/2026
+const TT={"dez":1230413,"ano":1621277,"meses":{"2026-04":7749,"2026-05":12208,"2026-06":26533,"2026-07":13858,"2026-08":7598,"2026-09":24523,"2026-10":19846,"2026-11":278549},"d30":1327063};
 function stats(name){const t={...T[lang],...Y[lang]},h=(C.hist||[]).filter(x=>x.views!=null),man=C.manual?.[name]||{};
  let m=C.met?.[name]||{},meses=Object.values(m.meses||{}).filter(v=>v>0),total=m.total,d30=m.d30,n=m.n?t.posts.replace("{n}",m.n):"";
  if(name==="YouTube"){total=C.yt?.views;n="";const fim={};h.forEach(x=>fim[x.dia.slice(0,7)]=x.views);const k=Object.keys(fim).sort(),mesAtual=new Date().toISOString().slice(0,7);
@@ -175,10 +177,14 @@ function stats(name){const t={...T[lang],...Y[lang]},h=(C.hist||[]).filter(x=>x.
   const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),base=h.filter(x=>x.dia<=lim).at(-1);d30=base?h.at(-1).views-base.views:null;if(m.meses){meses=Object.values(m.meses).filter(v=>v>0);d30=m.d30}}
  if(name==="TikTok"){const s=(C.hist||[]).filter(x=>x.tt!=null),fim={};s.forEach(x=>fim[x.dia.slice(0,7)]=x.tt);const k=Object.keys(fim).sort(),atual=new Date().toISOString().slice(0,7);
   meses=k.slice(1).map((q,i)=>q<atual?fim[q]-fim[k[i]]:0).filter(v=>v>0);
-  const base=s.filter(x=>x.dia<=new Date(Date.now()-30*864e5).toISOString().slice(0,10)).at(-1);d30=base?s.at(-1).tt-base.tt:null}
+  const base=s.filter(x=>x.dia<=new Date(Date.now()-30*864e5).toISOString().slice(0,10)).at(-1);d30=base?s.at(-1).tt-base.tt:null;
+  const auto=k.slice(1).filter((q,i)=>q<atual&&fim[q]>fim[k[i]]).map(q=>[q,fim[q]-fim[k[s.length?k.indexOf(q)-1:0]]]);
+  meses=Object.values({...TT.meses,...Object.fromEntries(auto)});d30??=TT.d30}
  const soma=meses.reduce((a,b)=>a+b,0);if(name.startsWith("Instagram")&&soma>(total||0)){total=soma;n=t.base.replace("{n}",meses.length)}
  const inf=v=>v!=null?t.inf:"",base=meses.length?t.base.replace("{n}",meses.length):"";
- return [[man.total??total,inf(man.total)||n],[man.max??(meses.length?Math.max(...meses):null),inf(man.max)||base],[man.media??(meses.length?Math.round(meses.reduce((a,b)=>a+b,0)/meses.length):null),inf(man.media)||base],[man.d30??d30,inf(man.d30)]]}
+ const tt=name==="TikTok",recorde=Math.max(0,...meses),dez=tt&&TT.dez>recorde;
+ if(tt&&TT.ano>(total||0)){total=TT.ano;n="TikTok Studio, 365 d (26/12/2026)"}
+ return [[man.total??total,inf(man.total)||n],[man.max??(dez?TT.dez:meses.length?recorde:null),inf(man.max)||(dez?"1–26/12/2026":base)],[man.media??(meses.length?Math.round(meses.reduce((a,b)=>a+b,0)/meses.length):null),inf(man.media)||base],[man.d30??d30,inf(man.d30)]]}
 function scroll_(){const f=$("float"),c=$("contact");if(f&&c)f.classList.toggle("show",scrollY>innerHeight*.7&&c.getBoundingClientRect().top>innerHeight);$("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`;if(!still)document.querySelectorAll(".frame").forEach(f=>{const r=f.getBoundingClientRect();f.style.setProperty("--py",-Math.max(0,Math.min(1,1-r.bottom/(innerHeight+r.height)))*10+"%")})}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target.closest("nav a"))$("nav").classList.remove("open");if(!b)return;if(b.id==="menu"){b.setAttribute("aria-expanded",$("nav").classList.toggle("open"));return}if(b.dataset.p){const[k,d]=b.dataset.p.split(":");page[k]+=+d;draw(k);return}if(b.dataset.f){filtro=b.dataset.f;page.vert=0;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw("vert");return}const l=b.dataset.l;if(l){lang=l;try{localStorage.setItem("lang",l)}catch{}render();document.querySelector(`[data-l="${l}"]`).focus({preventScroll:true})}});
 addEventListener("scroll",()=>requestAnimationFrame(scroll_),{passive:true});
