@@ -50,6 +50,14 @@ async function youtube(){
     const mes=await rep({dimensions:"month",startDate:"2015-01-01",endDate:dia(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1))});
     const ult=await rep({startDate:dia(Date.now()-30*864e5),endDate:dia(Date.now()-864e5)});
     (data._metricas??={}).YouTube={meses:Object.fromEntries(mes.rows??[]),d30:ult.rows?.[0]?.[0],at:new Date().toISOString()};
+    try{
+      const per={startDate:dia(Date.now()-365*864e5),endDate:dia(Date.now()-864e5)};
+      const ds=(await rep({...per,metrics:"viewerPercentage",dimensions:"ageGroup,gender"})).rows??[],ps=(await rep({...per,dimensions:"country",sort:"-views",maxResults:"200"})).rows??[];
+      const idade={},sexo={},G={female:"F",male:"M"};
+      for(const [a,g,v] of ds){const i=a.replace("age","").replace("65-","65+");idade[i]=(idade[i]??0)+v;sexo[G[g]??"U"]=(sexo[G[g]??"U"]??0)+v}
+      const out={};if(ds.length){out.idade=pct(idade);out.sexo=pct(sexo)}if(ps.length)out.pais=pct(Object.fromEntries(ps));
+      (data._publico??={}).YouTube=out;
+    }catch(x){console.log("::warning::YouTube público: "+x.message)}
     console.log("YouTube Analytics: "+(mes.rows?.length??0)+" meses");
   }catch(x){console.log("::warning::YouTube Analytics: "+x.message)}
   data._yt={views:Number(c.statistics.viewCount),at:new Date().toISOString()};
@@ -116,6 +124,16 @@ async function igStats(root,host,token,key){
     console.log(key+": "+n+" de "+ids.length+" publicações com visualizações");
   }catch(x){aviso("publicações",x)}
 }
+const pct=o=>{const t=Object.values(o).reduce((a,b)=>a+b,0);return t?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Math.round(v/t*1000)/10])):{}};
+async function igPublico(root,token,key){
+  const out={};
+  for(const [nome,breakdown] of [["pais","country"],["sexo","gender"],["idade","age"]]) try{
+    const j=await json(root+"/insights?"+new URLSearchParams({metric:"follower_demographics",period:"lifetime",metric_type:"total_value",breakdown,access_token:token}));
+    const r=j.data?.[0]?.total_value?.breakdowns?.[0]?.results??[];
+    if(r.length) out[nome]=pct(Object.fromEntries(r.map(x=>[x.dimension_values[0],x.value])));
+  }catch(x){console.log("::warning::"+key+" público ("+nome+"): "+x.message.split(token).join("***"))}
+  if(Object.keys(out).length) (data._publico??={})[key]=out;
+}
 const instagramApi=(user,token)=>async()=>{
   // O formato do token depende da tela da Meta: tenta os dois endereços oficiais
   const q="?fields=username,followers_count&access_token="+encodeURIComponent(token),falhas=[];
@@ -126,6 +144,7 @@ const instagramApi=(user,token)=>async()=>{
       if(!Number.isInteger(j.followers_count)) throw new Error("followers_count ausente");
       console.log(user+": lido por "+nome);
       await igStats(url.replace(/\/$/,""),"https://"+nome+"/",token,user==="welintonpro"?"Instagram Welinton":"Instagram Welinton Live");
+      await igPublico(url.replace(/\/$/,""),token,user==="welintonpro"?"Instagram Welinton":"Instagram Welinton Live");
       return {n:j.followers_count,aprox:false};
     }catch(x){falhas.push(nome+": "+x.message.split(token).join("***"))}
   }
