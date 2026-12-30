@@ -173,8 +173,8 @@ function draw(k){const g=$("g-"+k);if(!g)return;const t={...T[lang],...Y[lang]},
  $("n-"+k).textContent=max?page[k]+1+" / "+max:t.col}
 // TikTok Studio, exportado em CSV: meses completos e 30 dias até 26/12/2026
 const TT={"dez":1275354,"ano":1666218,"meses":{"2026-04":7749,"2026-05":12208,"2026-06":26533,"2026-07":13858,"2026-08":7598,"2026-09":24523,"2026-10":19846,"2026-11":278549},"d30":1323819};
-function publico(t,loc){// TikTok: arquivo do TikTok Studio (12/2026); idade não vem no arquivo
- const D={...C.pub,TikTok:{sexo:{M:86,F:14},pais:{BR:88.5,PT:3.6,US:.4,AO:.3,MX:.3,ZZ:6.2}}},nomes=new Intl.DisplayNames([loc],{type:"region"});
+function publico(t,loc){// TikTok: arquivo do TikTok Studio (12/2026); idade: painel do TikTok Studio
+ const D={...C.pub,TikTok:{sexo:{M:86,F:14},idade:{"18-24":17.3,"25-34":43.9,"35-44":25,"45-54":12.1,"55+":1.7},pais:{BR:88.5,PT:3.6,US:.4,AO:.3,MX:.3,ZZ:6.2}}},nomes=new Intl.DisplayNames([loc],{type:"region"});
  const nome=(k,v)=>k==="pais"?(/^[A-Z]{2}$/.test(v)&&v!=="ZZ"?nomes.of(v):t.outro):k==="sexo"?t.g[v]||t.outro:v;
  const cards=["YouTube","Instagram Welinton Live","TikTok","Instagram Welinton"].filter(n=>D[n]&&Object.keys(D[n]).length).map(n=>`<div class="pub r"><h3>${n}</h3>${["pais","sexo","idade"].filter(k=>D[n][k]).map(k=>{let l=Object.entries(D[n][k]);l=k==="idade"?l.sort((a,b)=>a[0].localeCompare(b[0])):l.sort((a,b)=>b[1]-a[1]).slice(0,5);return `<small>${t.pk[k]}</small>${l.map(([v,p])=>`<div class="pl"><span>${esc(nome(k,v))}</span><b>${p.toLocaleString(loc)}%</b><i style="width:${+p}%"></i></div>`).join("")}`}).join("")}</div>`).join("");
  return cards?`<section id="publico"><h2 class="r">${t.quem}</h2><div class="pubs">${cards}</div><p class="note r">${t.pubn}</p></section>`:""}
