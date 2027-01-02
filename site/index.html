@@ -8,7 +8,7 @@
 <meta name="description" content="Culture. Content. Connection.">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101010;--s:#191919;--l:#292929;--m:#aaa;--r:#E3343D;--g:#B99A63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0F0A08;--s:#1B110E;--l:#36211B;--m:#aaa;--r:#FF4A14;--g:#43C478;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 body{background:var(--bg);color:#fff;font:400 1rem/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
@@ -17,29 +17,29 @@ h1,h2,h3,.logo,.num{font-family:'Big Shoulders Display',Impact,sans-serif;line-h
 h1{font-size:clamp(3.4rem,9vw,8rem)}h2{font-size:clamp(2.6rem,7vw,6rem);margin-bottom:2.5rem}h3{font-size:clamp(1.6rem,3vw,2.6rem)}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--r);outline-offset:3px}
 button{font:inherit;background:none;border:0;color:var(--m);cursor:pointer;padding:.3rem .45rem}button[aria-pressed=true]{color:#fff;box-shadow:0 2px var(--r)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#101010ee;display:flex;justify-content:space-between;align-items:center;padding:.7rem 6vw;gap:1rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#0F0A08ee;display:flex;justify-content:space-between;align-items:center;padding:.7rem 6vw;gap:1rem}
 #bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--r);transform-origin:left;transform:scaleX(0)}
 .logo{font-size:1.5rem}.logo small{color:var(--r);font-size:.8rem;margin-left:.5rem}
 nav{display:flex;gap:1.6rem;color:var(--m);font-size:.9rem}nav a{transition:color .3s}nav a:hover,nav a.on{color:#fff;box-shadow:0 2px var(--r)}
 #menu{display:none}
 section{position:relative;padding:clamp(5rem,11vw,9rem) 6vw;overflow:clip}
 .hero{min-height:92vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;padding-block:3rem;isolation:isolate}
-.glow{position:absolute;z-index:-1;width:60vw;aspect-ratio:1;right:-15vw;top:-10vw;background:radial-gradient(circle,#e3343d40,transparent 65%);animation:drift 12s ease-in-out infinite alternate}
+.glow{position:absolute;z-index:-1;width:60vw;aspect-ratio:1;right:-15vw;top:-10vw;background:radial-gradient(circle,#ff3c0a55,transparent 65%);animation:drift 12s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-18vw,14vw) scale(1.2)}}
 .lead{color:var(--m);font-size:1.15rem;max-width:38ch;margin:1.4rem 0}
 .total{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.8rem;border-left:3px solid var(--r);padding-left:1rem}.total b{font:800 clamp(3rem,6vw,5rem)/1 'Big Shoulders Display',Impact,sans-serif}.total>span{color:var(--m);max-width:18ch;line-height:1.3}
-.btn{display:inline-block;padding:.95rem 1.6rem;border:1px solid #555;margin:0 .6rem .6rem 0;transition:transform .25s,background .25s}.btn:hover{transform:translateY(-3px);background:#ffffff14}.btn:active{transform:scale(.97)}.btn.p{background:var(--r);border-color:var(--r);color:#101010;font-weight:500}.btn.p:hover{background:#f04b54}
+.btn{display:inline-block;padding:.95rem 1.6rem;border:1px solid #555;margin:0 .6rem .6rem 0;transition:transform .25s,background .25s}.btn:hover{transform:translateY(-3px);background:#ffffff14}.btn:active{transform:scale(.97)}.btn.p{background:var(--r);border-color:var(--r);color:#0F0A08;font-weight:500}.btn.p:hover{background:#e63a0a}
 .frame{aspect-ratio:4/5;overflow:hidden;border-bottom:3px solid var(--g);box-shadow:0 30px 80px #000}
 .frame img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--py,0))}
 .reach{background:var(--s)}.num{font-size:clamp(7rem,27vw,23rem);color:var(--r);line-height:.9}
 .note{color:var(--m);max-width:60ch}
-.bars{margin-top:4rem}.b{display:grid;grid-template-columns:minmax(0,14rem) 1fr 5rem;gap:1rem;align-items:center;padding:.9rem 0}.b i{height:10px;background:linear-gradient(90deg,var(--r),#7d1a20);transform-origin:left;transform:scaleX(0);transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}.in .b i{transform:scaleX(var(--w))}.b b{text-align:right;font-size:1.3rem}
+.bars{margin-top:4rem}.b{display:grid;grid-template-columns:minmax(0,14rem) 1fr 5rem;gap:1rem;align-items:center;padding:.9rem 0}.b i{height:10px;background:linear-gradient(90deg,var(--r),#A80F0A);transform-origin:left;transform:scaleX(0);transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}.in .b i{transform:scaleX(var(--w))}.b b{text-align:right;font-size:1.3rem}
 .big{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:2rem 0;border-top:1px solid var(--l);transition:padding .35s,color .35s}a.big:hover{padding-left:1.5rem;color:var(--r)}.big p{color:var(--m);font-size:.95rem}
 .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin:1rem 0 3rem}.items img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}.items a{overflow:hidden}.items a:hover img{transform:scale(1.04)}
 .brand{display:grid;grid-template-columns:1fr 1.3fr;gap:6vw;align-items:center}.brand>p,.about{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.45}
 .words{font:800 clamp(2rem,5vw,4rem)/1.15 'Big Shoulders Display',Impact,sans-serif;color:var(--g);margin-top:2rem}
-.partners{background:#f4f4f2;color:#101010}.list{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw}.list div{padding:1.5rem 0;border-top:1px solid #101010;transition:transform .3s}.list div:hover{transform:translateX(10px)}.list p{color:#555}
-.cta{background:var(--r);color:#101010;text-align:center}.cta .btn{background:#101010;color:#fff;border-color:#101010}
+.partners{background:#F6EFE9;color:#0F0A08}.list{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw}.list div{padding:1.5rem 0;border-top:1px solid #0F0A08;transition:transform .3s}.list div:hover{transform:translateX(10px)}.list p{color:#555}
+.cta{background:var(--r);color:#0F0A08;text-align:center}.cta .btn{background:#0F0A08;color:#fff;border-color:#0F0A08}
 footer{padding:2rem 6vw;color:var(--m)}
 .r{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),clip-path 1.1s}
 h2.r{transform:translateX(-50px)}.frame.r{transform:scale(1.06)}.frame img{transition:clip-path 1.2s}.frame:not(.in) img{clip-path:inset(100% 0 0 0)}
@@ -87,6 +87,14 @@ section{padding:3rem 6vw}.hero{padding-block:2rem}h2,.head{margin-bottom:1.25rem
 .pubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.5rem}.pub{background:var(--s);border:1px solid var(--l);padding:1.5rem}.pub h3{font-size:1.5rem}
 .pub small{display:block;margin:1.25rem 0 .4rem;color:var(--m);text-transform:uppercase;letter-spacing:.08em}.pl{display:grid;grid-template-columns:1fr auto;margin-bottom:.45rem}.pl i{grid-column:1/-1;height:5px;background:var(--r)}
 @media(max-width:850px){.pubs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.pub{flex:0 0 80%;scroll-snap-align:start}}
+/* paleta da foto: vermelho, laranja e verde */
+.btn{border-color:#43C478}.btn:hover{background:#43C47826}
+.btn.p,.btn.p:hover{background:linear-gradient(110deg,#D93A06,#A80F0A);border-color:#D93A06;color:#fff}.btn.p:hover{filter:brightness(1.15)}
+.nav2 button{border-color:#43C478}.nav2 button:hover,.filtros button[aria-pressed=true]{background:#43C478;color:#0F0A08}
+nav a.on{box-shadow:0 2px #43C478}#bar{background:linear-gradient(90deg,#A80F0A,#FF4A14,#43C478)}
+.plat i{background:linear-gradient(90deg,#FF4A14,#43C478)}.plat.in:hover{border-color:#43C478}
+.cta{background:linear-gradient(160deg,#A80F0A,#E8420A);color:#fff}.cta .btn{background:#0F0A08;border-color:#0F0A08;color:#fff}.cta .btn:hover{background:#43C478;color:#0F0A08}
+.partners .ask{text-decoration-color:#D93A06}
 </style>
 </head>
 <body>
